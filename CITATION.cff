@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper and this repository."
+title: "Periodontal maintenance model: recall cycles, host adaptation and attachment loss"
+type: software
+version: 1.0.0
+date-released: 2026-12-03          # update to the date of the GitHub release; add the Zenodo DOI once issued
+license: MIT
+repository-code: "https://github.com/CarloGalliUnipr/periodontal-maintenance-model"
+authors:
+  - family-names: Galli
+    given-names: Carlo
+    affiliation: "Department of Medicine and Surgery, University of Parma, Parma, Italy"
+    orcid: "https://orcid.org/0000-0001-7476-7181"
+keywords:
+  - periodontitis
+  - supportive periodontal therapy
+  - recall interval
+  - bleeding on probing
+  - attachment loss
+  - trained immunity
+  - host adaptation
+  - dynamical systems
+  - mathematical model
+abstract: >-
+  Python package, Colab notebooks, exported data, figure script and numbers ledgers for a dynamical model of a
+  periodontal site under supportive periodontal therapy, in which plaque regrows between recalls and is removed at
+  each visit, past inflammation lowers the inflammatory threshold through a slowly recovering response state, and
+  inflammation above a threshold causes attachment loss. Slowly and instantly adapting hosts with identical steady
+  states are compared to show how the recall interval, the return of subgingival microbial activity and the timing
+  of host adaptation shape the plaque a site tolerates, delayed conversion at an unchanged plaque peak and
+  attachment loss at sites that bleed at every recall, and how the effect of slow adaptation depends on the site's
+  inflammatory history. Research archive; not a clinical tool.
+preferred-citation:
+  type: article
+  title: "Why do maintained periodontal sites progress? Recall cycles, host adaptation and attachment loss in a model of supportive periodontal therapy"
+  authors:
+    - family-names: Galli
+      given-names: Carlo
+      orcid: "https://orcid.org/0000-0001-7476-7181"
+    - family-names: Meleti
+      given-names: Marco
+      orcid: "https://orcid.org/0000-0002-9111-3224"
+    - family-names: Calciolari
+      given-names: Elena
+      orcid: "https://orcid.org/0000-0001-8781-1997"
+  year: 2026
+  status: submitted                # add the journal once chosen; update with volume, pages and DOI on acceptance
