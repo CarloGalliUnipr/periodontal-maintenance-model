@@ -1,0 +1,143 @@
+key,value,source
+x25A_threshold_never_median,1.155,25A A5_summary.csv
+x25A_threshold_never_below,0/240,25A A5_summary.csv
+x25A_threshold_never_cohort,1.151 [0/200],25A A5_summary.csv
+x25A_threshold_never_early,0 / 0 / 0 / 0 of 240,25A A5_summary.csv
+x25A_threshold_0m_median,0.738,25A A5_summary.csv
+x25A_threshold_0m_below,230/230,25A A5_summary.csv
+x25A_threshold_0m_cohort,0.773 [200/200],25A A5_summary.csv
+x25A_threshold_0m_early,229 / 227 / 224 / 224 of 230,25A A5_summary.csv
+x25A_threshold_1m_median,0.870,25A A5_summary.csv
+x25A_threshold_1m_below,187/200,25A A5_summary.csv
+x25A_threshold_1m_cohort,0.870 [187/200],25A A5_summary.csv
+x25A_threshold_1m_early,163 / 156 / 150 / 151 of 200,25A A5_summary.csv
+x25A_threshold_3m_median,1.012,25A A5_summary.csv
+x25A_threshold_3m_below,85/200,25A A5_summary.csv
+x25A_threshold_3m_cohort,1.012 [85/200],25A A5_summary.csv
+x25A_threshold_3m_early,62 / 62 / 60 / 61 of 200,25A A5_summary.csv
+x25A_threshold_6m_median,1.108,25A A5_summary.csv
+x25A_threshold_6m_below,0/200,25A A5_summary.csv
+x25A_threshold_6m_cohort,1.108 [0/200],25A A5_summary.csv
+x25A_threshold_6m_early,0 / 0 / 0 / 0 of 200,25A A5_summary.csv
+x25A_threshold_12m_median,1.151,25A A5_summary.csv
+x25A_threshold_12m_below,0/200,25A A5_summary.csv
+x25A_threshold_12m_cohort,1.151 [0/200],25A A5_summary.csv
+x25A_threshold_12m_early,0 / 0 / 0 / 0 of 200,25A A5_summary.csv
+x25A_linear_never_median,1.005,25A A5_summary.csv
+x25A_linear_never_below,0/240,25A A5_summary.csv
+x25A_linear_never_cohort,1.005 [0/200],25A A5_summary.csv
+x25A_linear_never_early,0 / 0 / 0 / 0 of 240,25A A5_summary.csv
+x25A_linear_0m_median,0.958,25A A5_summary.csv
+x25A_linear_0m_below,230/230,25A A5_summary.csv
+x25A_linear_0m_cohort,0.963 [200/200],25A A5_summary.csv
+x25A_linear_0m_early,230 / 230 / 230 / 230 of 230,25A A5_summary.csv
+x25A_linear_1m_median,0.974,25A A5_summary.csv
+x25A_linear_1m_below,200/200,25A A5_summary.csv
+x25A_linear_1m_cohort,0.974 [200/200],25A A5_summary.csv
+x25A_linear_1m_early,200 / 200 / 200 / 200 of 200,25A A5_summary.csv
+x25A_linear_3m_median,0.989,25A A5_summary.csv
+x25A_linear_3m_below,200/200,25A A5_summary.csv
+x25A_linear_3m_cohort,0.989 [200/200],25A A5_summary.csv
+x25A_linear_3m_early,200 / 200 / 200 / 200 of 200,25A A5_summary.csv
+x25A_linear_6m_median,0.997,25A A5_summary.csv
+x25A_linear_6m_below,152/200,25A A5_summary.csv
+x25A_linear_6m_cohort,0.997 [152/200],25A A5_summary.csv
+x25A_linear_6m_early,200 / 200 / 200 / 200 of 200,25A A5_summary.csv
+x25A_linear_12m_median,1.003,25A A5_summary.csv
+x25A_linear_12m_below,0/200,25A A5_summary.csv
+x25A_linear_12m_cohort,1.003 [0/200],25A A5_summary.csv
+x25A_linear_12m_early,200 / 200 / 200 / 0 of 200,25A A5_summary.csv
+x25A_square_never_median,1.064,25A A5_summary.csv
+x25A_square_never_below,0/240,25A A5_summary.csv
+x25A_square_never_cohort,1.059 [0/200],25A A5_summary.csv
+x25A_square_never_early,0 / 0 / 0 / 0 of 240,25A A5_summary.csv
+x25A_square_0m_median,0.786,25A A5_summary.csv
+x25A_square_0m_below,227/230,25A A5_summary.csv
+x25A_square_0m_cohort,0.811 [197/200],25A A5_summary.csv
+x25A_square_0m_early,230 / 230 / 230 / 227 of 230,25A A5_summary.csv
+x25A_square_1m_median,0.898,25A A5_summary.csv
+x25A_square_1m_below,186/200,25A A5_summary.csv
+x25A_square_1m_cohort,0.898 [186/200],25A A5_summary.csv
+x25A_square_1m_early,200 / 200 / 200 / 184 of 200,25A A5_summary.csv
+x25A_square_3m_median,1.011,25A A5_summary.csv
+x25A_square_3m_below,84/200,25A A5_summary.csv
+x25A_square_3m_cohort,1.011 [84/200],25A A5_summary.csv
+x25A_square_3m_early,199 / 199 / 173 / 74 of 200,25A A5_summary.csv
+x25A_square_6m_median,1.050,25A A5_summary.csv
+x25A_square_6m_below,0/200,25A A5_summary.csv
+x25A_square_6m_cohort,1.050 [0/200],25A A5_summary.csv
+x25A_square_6m_early,183 / 92 / 0 / 0 of 200,25A A5_summary.csv
+x25A_square_12m_median,1.057,25A A5_summary.csv
+x25A_square_12m_below,0/200,25A A5_summary.csv
+x25A_square_12m_cohort,1.057 [0/200],25A A5_summary.csv
+x25A_square_12m_early,0 / 0 / 0 / 0 of 200,25A A5_summary.csv
+x25A_threshold_0m_range,0.538-0.997,25A A4_margins.csv
+x25A_threshold_12m_range,1.093-1.216,25A A4_margins.csv
+x25A_linear_0m_range,0.761-0.990,25A A4_margins.csv
+x25A_linear_12m_range,1.000-1.005,25A A4_margins.csv
+x25A_square_0m_range,0.548-1.008,25A A4_margins.csv
+x25A_square_12m_range,1.030-1.091,25A A4_margins.csv
+x25A_newloss30_never_eps=0.01,0.000,25A A3_early_threshold.csv (median new loss by recall 30)
+x25A_newloss30_never_instant,0.290,25A A3_early_threshold.csv (median new loss by recall 30)
+x25A_newloss30_0m_eps=0.01,0.293,25A A3_early_threshold.csv (median new loss by recall 30)
+x25A_newloss30_0m_instant,0.290,25A A3_early_threshold.csv (median new loss by recall 30)
+x25A_newloss30_3m_eps=0.01,0.282,25A A3_early_threshold.csv (median new loss by recall 30)
+x25A_newloss30_3m_instant,0.290,25A A3_early_threshold.csv (median new loss by recall 30)
+x25A_newloss30_6m_eps=0.01,0.000,25A A3_early_threshold.csv (median new loss by recall 30)
+x25A_newloss30_6m_instant,0.290,25A A3_early_threshold.csv (median new loss by recall 30)
+x25A_newloss30_12m_eps=0.01,0.000,25A A3_early_threshold.csv (median new loss by recall 30)
+x25A_newloss30_12m_instant,0.290,25A A3_early_threshold.csv (median new loss by recall 30)
+x24D_cohort_D0,"n=200: 0m 0.77 [200], 1m 0.87 [187], 3m 1.01 [85], 6m 1.11 [0], 12m 1.15 [0]","24D D2_margins.csv, fixed cohort"
+x24D_cohort_D0.05,"n=116: 0m 0.76 [116], 1m 0.87 [111], 3m 1.01 [49], 6m 1.10 [0], 12m 1.15 [0]","24D D2_margins.csv, fixed cohort"
+x24D_cohort_D0.1,"n=47: 0m 0.78 [47], 1m 0.89 [47], 3m 1.01 [17], 6m 1.09 [0], 12m 1.14 [0]","24D D2_margins.csv, fixed cohort"
+x25B_ref_12000units,T10 1.626/1.542; T20 1.453/1.258; T30 1.358/1.157; T40 1.297/1.104; T60 1.218/1.052; T120 1.108/1.009,25B B2_thresholds.csv
+x25B_ref_21B,T10 1.630/1.567; T20 1.455/1.270; T30 1.360/1.163; T40 1.298/1.107; T60 1.218/1.052; T120 1.108/1.009,25B B2_thresholds.csv
+x25B_ref_6000units,T10 1.629/1.561; T20 1.454/1.267; T30 1.359/1.161; T40 1.297/1.106; T60 1.218/1.052; T120 1.109/1.009,25B B2_thresholds.csv
+x25B_margin_12000units,1.032-1.248; below1 0/72,25B B3_margins.csv
+x25B_margin_21B,1.025-1.243; below1 0/72,25B B3_margins.csv
+x25B_margin_6000units,1.027-1.244; below1 0/72,25B B3_margins.csv
+x25B_mono_12000units_eps=0.01,12/12,25B B2_thresholds.csv
+x25B_mono_12000units_instant,12/12,25B B2_thresholds.csv
+x25B_mono_21B_eps=0.01,12/12,25B B2_thresholds.csv
+x25B_mono_21B_instant,12/12,25B B2_thresholds.csv
+x25B_mono_6000units_eps=0.01,12/12,25B B2_thresholds.csv
+x25B_mono_6000units_instant,12/12,25B B2_thresholds.csv
+x25B_ref_maxshift,0.025,25B: largest change of the reference-set threshold / u_up from 21B
+x25C_r0.03_f0.5_eps=0.01,lose 18/35; entrapped 18; D100 0.00; D300 0.68,25C C3_summary.csv
+x25C_r0.03_f0.8_eps=0.01,lose 13/35; entrapped 0; D100 0.00; D300 0.00,25C C3_summary.csv
+x25C_r0.03_f1_eps=0.01,lose 11/35; entrapped 0; D100 0.00; D300 0.00,25C C3_summary.csv
+x25C_r1_f0.5_eps=0.01,lose 35/35; entrapped 35; D100 0.61; D300 0.96,25C C3_summary.csv
+x25C_r1_f0.8_eps=0.01,lose 35/35; entrapped 35; D100 0.59; D300 0.96,25C C3_summary.csv
+x25C_r1_f1_eps=0.01,lose 35/35; entrapped 35; D100 0.58; D300 0.96,25C C3_summary.csv
+x25C_r0.03_f0.5_instant,lose 35/35; entrapped 35; D100 0.55; D300 0.95,25C C3_summary.csv
+x25C_r0.03_f0.8_instant,lose 35/35; entrapped 0; D100 0.43; D300 0.90,25C C3_summary.csv
+x25C_r0.03_f1_instant,lose 35/35; entrapped 0; D100 0.37; D300 0.85,25C C3_summary.csv
+x25C_r1_f0.5_instant,lose 35/35; entrapped 35; D100 0.62; D300 0.96,25C C3_summary.csv
+x25C_r1_f0.8_instant,lose 35/35; entrapped 35; D100 0.57; D300 0.96,25C C3_summary.csv
+x25C_r1_f1_instant,lose 35/35; entrapped 35; D100 0.55; D300 0.95,25C C3_summary.csv
+x25C_r0.03_f0.5_memmore100,5/35,25C C4_memory_vs_instant_100.csv
+x25C_r0.03_f0.8_memmore100,1/35,25C C4_memory_vs_instant_100.csv
+x25C_r0.03_f1_memmore100,0/35,25C C4_memory_vs_instant_100.csv
+x25C_r1_f0.5_memmore100,17/35,25C C4_memory_vs_instant_100.csv
+x25C_r1_f0.8_memmore100,28/35,25C C4_memory_vs_instant_100.csv
+x25C_r1_f1_memmore100,31/35,25C C4_memory_vs_instant_100.csv
+x23A_detect_r1_eps=0.01_c20,D>0.01 33/35; D>0.15 0/35,A_r1.0_eps=0.01_on_detection_per_cycle.csv.gz
+x23A_detect_r1_eps=0.01_c30,D>0.01 35/35; D>0.15 14/35,A_r1.0_eps=0.01_on_detection_per_cycle.csv.gz
+x23A_detect_r1_eps=0.01_c40,D>0.01 35/35; D>0.15 30/35,A_r1.0_eps=0.01_on_detection_per_cycle.csv.gz
+x23A_detect_r1_eps=0.01_c60,D>0.01 35/35; D>0.15 35/35,A_r1.0_eps=0.01_on_detection_per_cycle.csv.gz
+x23A_detect_r1_eps=0.01_c100,D>0.01 35/35; D>0.15 35/35,A_r1.0_eps=0.01_on_detection_per_cycle.csv.gz
+x23A_detect_r0.03_eps=0.01_c20,D>0.01 6/35; D>0.15 0/35,A_r0.03_eps=0.01_on_detection_per_cycle.csv.gz
+x23A_detect_r0.03_eps=0.01_c30,D>0.01 8/35; D>0.15 0/35,A_r0.03_eps=0.01_on_detection_per_cycle.csv.gz
+x23A_detect_r0.03_eps=0.01_c40,D>0.01 8/35; D>0.15 1/35,A_r0.03_eps=0.01_on_detection_per_cycle.csv.gz
+x23A_detect_r0.03_eps=0.01_c60,D>0.01 8/35; D>0.15 4/35,A_r0.03_eps=0.01_on_detection_per_cycle.csv.gz
+x23A_detect_r0.03_eps=0.01_c100,D>0.01 9/35; D>0.15 8/35,A_r0.03_eps=0.01_on_detection_per_cycle.csv.gz
+x23A_detect_r1_instant_c20,D>0.01 35/35; D>0.15 0/35,A_r1.0_instant_on_detection_per_cycle.csv.gz
+x23A_detect_r1_instant_c30,D>0.01 35/35; D>0.15 25/35,A_r1.0_instant_on_detection_per_cycle.csv.gz
+x23A_detect_r1_instant_c40,D>0.01 35/35; D>0.15 35/35,A_r1.0_instant_on_detection_per_cycle.csv.gz
+x23A_detect_r1_instant_c60,D>0.01 35/35; D>0.15 35/35,A_r1.0_instant_on_detection_per_cycle.csv.gz
+x23A_detect_r1_instant_c100,D>0.01 35/35; D>0.15 35/35,A_r1.0_instant_on_detection_per_cycle.csv.gz
+x23A_detect_r0.03_instant_c20,D>0.01 34/35; D>0.15 0/35,A_r0.03_instant_on_detection_per_cycle.csv.gz
+x23A_detect_r0.03_instant_c30,D>0.01 34/35; D>0.15 2/35,A_r0.03_instant_on_detection_per_cycle.csv.gz
+x23A_detect_r0.03_instant_c40,D>0.01 35/35; D>0.15 12/35,A_r0.03_instant_on_detection_per_cycle.csv.gz
+x23A_detect_r0.03_instant_c60,D>0.01 35/35; D>0.15 24/35,A_r0.03_instant_on_detection_per_cycle.csv.gz
+x23A_detect_r0.03_instant_c100,D>0.01 35/35; D>0.15 29/35,A_r0.03_instant_on_detection_per_cycle.csv.gz

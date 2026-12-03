@@ -1,0 +1,264 @@
+key,section,value_printed,value_raw,source,derivation
+fold_up_ref,§2,0.468,0.468239221527273,model,pm.folds(REFERENCE): u_up
+fold_down_ref,§2,0.063,0.06302047679220768,model,pm.folds(REFERENCE): u_down
+fold_ratio_ref,§2,0.13,0.13459034163488373,model,u_down / u_up
+bistable_width_alpha0,§2,0.0004,0.0004472774515232869,model,"pm.folds(REFERENCE, a=0): u_up - max(u_down, 0)"
+bistable_width_alpha1,§2,0.405,0.4052187447356516,Exp 06B experiment06B_summary.csv,equilibrium_bistable_width
+ramp_bistable_width_slowest,§2,0.427,0.4265591742413663,Exp 06B experiment06B_summary.csv,bistable_width_slowest
+ramp_monostable_width_slowest,§2,0.016,0.0156227027652885,Exp 06B experiment06B_summary.csv,monostable_width_slowest
+fold_ratio_set122,§2/§3.4,0.42,0.4150203170013931,18S2 C1_sample_thresholds_completed.csv,set_id 122
+static_fold,§3.1,0.4682,0.468239221527273,18A A1_thresholds.csv,static_fold
+instant_over_static_T10,§3.1,1.60,1.6021486098109754,18A A1,"instant, T=10, over_static"
+memory_over_static_T10,§3.1,1.63–1.71,"(np.float64(1.6256778662267026), np.float64(1.707615009620011))",18A A1,"memory hosts, T=10, over_static min-max"
+instant_over_static_T160,§3.1,1.003,1.0034400466733024,18A A1,"instant, T=160"
+fold_T60_eps0.03,§3.1,0.569129,0.5691286742782787,18A A1,"eps=0.03, T=60, threshold (= p_fold)"
+fold_T60_eps0.01,§3.1,0.570192,0.5701916881570877,18A A1,"eps=0.01, T=60, threshold (= p_fold)"
+fold_T60_eps0.003,§3.1,0.570206,0.5702057563237625,18A A1,"eps=0.003, T=60, threshold (= p_fold)"
+instant_T60,§3.1,0.49539,0.4953900082036852,18A A1,"instant, T=60"
+reduced_map_T60,§3.1,0.57013,0.570126937329769,18A A1,"reduced map, T=60"
+fold_vs_exp07_maxdiff,§3.1,6.4e-05,6.3920109794946e-05,18A A1; Exp 07 latency_scaling_fits.csv,"max |fold - pc| over eps 0.03, 0.01, 0.003"
+grid14C_agreement,§3.1,45/45,45,18A A1,rows with a 14C grid value: threshold <= grid14C + 1e-4 and grid14C - threshold < 0.021
+multiplier_dev_eT16,§3.1,0.0012,0.0011640302472339936,18A A1,max |multiplier_at_fold - 1| for eps T <= 16
+ab_eps03_T10,§3.1,10,10.444238762030748,18A A1,"normal_form_ab, eps=0.3, T=10"
+ab_eps03_T160,§3.1,5.7e+05,569329.5211698331,18A A1,"normal_form_ab, eps=0.3, T=160"
+memory_gain_range,§3.1,0.8–18.3%,"(np.float64(1.0083287363133868), np.float64(1.1830570121113266))",18A A1,"memory hosts over_instant min-max, as % gain"
+memory_gain_max_at,§3.1,"T = 30, ε = 0.1","(np.float64(30.0), np.float64(0.1))",18A A1,argmax over_instant
+reduced_map_vs_eps0001,§3.1,4e-04,0.0003782042662698881,18A A1,max over T |threshold(eps=0.001) - reduced map|
+reduced_map_error_T60_eps0.03,§3.1,0.2%,0.0017540199547250168,18A A1,reduced map / eps=0.03 threshold - 1 at T=60 (eps T = 1.8)
+reduced_map_error_T160_eps0.03,§3.1,1.4%,0.014110937541162327,18A A1,reduced map / eps=0.03 threshold - 1 at T=160 (eps T = 4.8)
+rm_fold_error_range,§3.1,-0.021% to +0.016%,"(np.float64(-0.0002135398858634), np.float64(0.000159482539624))",18S1 S1_reduced_map.csv,rm_fold_error_eps0001 min-max (240 sets)
+rm_fold_error_absmax,§3.1,0.02%,0.0002135398858634,18S1,max |rm_fold_error_eps0001|
+rm_entrapment_error_max,§3.1,1.8%,0.0184076196029436,18S1,max |rm_error_eps0001|
+n_sample_sets,§3.1,240,240,18S1,rows
+best_eps_T10,§3.2,0.5 (0.3–1),0.5,18S4 S4_optimum.csv; S4_eps_scan.csv,T=10.0: eps_best (bracket); reported as flat when over_instant varies < 1e-3 over eps <= 0.01
+best_gain_T10,§3.2,+7.5%,1.07516160931688,18S4,T=10.0: over_instant_best
+best_eps_T15,§3.2,0.3 (0.2–0.5),0.3,18S4 S4_optimum.csv; S4_eps_scan.csv,T=15.0: eps_best (bracket); reported as flat when over_instant varies < 1e-3 over eps <= 0.01
+best_gain_T15,§3.2,+13.5%,1.1348300801804758,18S4,T=15.0: over_instant_best
+best_eps_T20,§3.2,0.2 (0.15–0.3),0.2,18S4 S4_optimum.csv; S4_eps_scan.csv,T=20.0: eps_best (bracket); reported as flat when over_instant varies < 1e-3 over eps <= 0.01
+best_gain_T20,§3.2,+16.6%,1.1658198605752048,18S4,T=20.0: over_instant_best
+best_eps_T30,§3.2,0.1 (0.05–0.15),0.1,18S4 S4_optimum.csv; S4_eps_scan.csv,T=30.0: eps_best (bracket); reported as flat when over_instant varies < 1e-3 over eps <= 0.01
+best_gain_T30,§3.2,+18.3%,1.1830570121113266,18S4,T=30.0: over_instant_best
+best_eps_T40,§3.2,0.1 (0.05–0.15),0.1,18S4 S4_optimum.csv; S4_eps_scan.csv,T=40.0: eps_best (bracket); reported as flat when over_instant varies < 1e-3 over eps <= 0.01
+best_gain_T40,§3.2,+17.8%,1.1782947767387593,18S4,T=40.0: over_instant_best
+best_eps_T60,§3.2,none: flat for ε ≤ 0.01 (spread 9e-05),0.003,18S4 S4_optimum.csv; S4_eps_scan.csv,T=60.0: eps_best (bracket); reported as flat when over_instant varies < 1e-3 over eps <= 0.01
+best_gain_T60,§3.2,+15.1%,1.151023934437765,18S4,T=60.0: over_instant_best
+slow_gain_T10,§3.2,+1.5%,1.0146860636220902,18S4 S4_eps_scan.csv,"T=10, eps=0.001, over_instant"
+slow_gain_T30,§3.2,+14.4%,1.1435317714734754,18S4 S4_eps_scan.csv,"T=30, eps=0.001, over_instant"
+slow_gain_T40,§3.2,+15.5%,1.1550891706446305,18S4 S4_eps_scan.csv,"T=40, eps=0.001, over_instant"
+slow_gain_T60,§3.2,+15.1%,1.1509352848941996,18S4 S4_eps_scan.csv,"T=60, eps=0.001, over_instant"
+best_epsT_range_interior,§3.2,3–5,"(np.float64(3.0), np.float64(5.0))",18S4,"epsT_best, T = 10-40"
+best_memory_time_over_T,§3.2,0.20–0.33,"(np.float64(0.2), np.float64(0.3333333333333333))",18S4,"1 / (eps_best T), T = 10-40"
+ex575_first_inflamed,§3.3,11,11,Exp 07 fig07_01,"first cycle with H_peak > 0.5, eps=0.01, peak 0.575"
+ex575_first_damaging,§3.3,20,20,Exp 07 fig07_01,first cycle with H_peak > 0.8
+ex575_entrapped,§3.3,32,32,Exp 07 fig07_01,first cycle with H_min > 0.5
+ex_instant_entrapped_first_cycle,§3.3,"all three peaks in cycle 1,1,1",,Exp 07 fig07_01,"instant host: first cycle with H_min > 0.5 at peaks 0.56, 0.575, 0.62"
+local_exponent_1e-5,§3.3,0.493–0.493,"(np.float64(0.4927923001279953), np.float64(0.4934721984362775))",18B B2_exponent.csv,"local exponents at the smallest distance, all eps"
+fit_exponent_1e-4_1e-2,§3.3,0.44–0.46,"(np.float64(0.4439059808072859), np.float64(0.4550813746698919))",18B B2,"fit 1e-4 to 1e-2, all eps"
+offset_c0_range,§3.3,5–68,"(np.float64(5.020128488295109), np.float64(67.687223846635))",18B B2,N = c0 + c1/sqrt(x): c0 min-max
+ghost_ratio_1e-5,§3.3,0.98–1.00,"(np.float64(0.9826328042468178), np.float64(1.0010777350537143))",18B B1_latency.csv,"ratio_to_ghost at x = 1e-5, all eps"
+ab_over_eps2_eps0.01,§3.3,"31,565",31565.14468464976,18B B1,"normal_form_ab / eps^2, eps=0.01"
+ab_over_eps2_eps0.003,§3.3,"35,518",35518.33591556331,18B B1,"normal_form_ab / eps^2, eps=0.003"
+ab_over_eps2_eps0.001,§3.3,"36,339",36338.6295072728,18B B1,"normal_form_ab / eps^2, eps=0.001"
+slow_time_latency_1e-5,§3.3,"598, 442, 413, 407","[597.6, 441.6, 413.5, 406.9]",18B B1,"eps T N at x = 1e-5, eps = 0.03, 0.01, 0.003, 0.001"
+slow_time_constant,§3.3,1.3,1.2867940254757169,18B B1,"eps T N sqrt(x) at x = 1e-5, eps = 0.001"
+inflamed_first_count,§3.3,68/68,68,18B B1,first_inflamed_recall <= conversion_cycle
+inflamed_share_eps0001,§3.3,0.24–0.51,"(np.float64(0.23595505617977527), np.float64(0.5148247978436657))",18B B1,"first_inflamed_recall / conversion_cycle, eps = 0.001"
+damaging_lead_eps0.001,§3.3,102 intervals (6.1 memory times),102.0,18B B1,"conversion - first damaging recall at x = 1e-5, eps=0.001"
+damaging_lead_eps0.003,§3.3,37 intervals (6.7 memory times),37.0,18B B1,"conversion - first damaging recall at x = 1e-5, eps=0.003"
+damaging_lead_eps0.01,§3.3,15 intervals (9.0 memory times),15.0,18B B1,"conversion - first damaging recall at x = 1e-5, eps=0.01"
+n_entrapped_eps0001,§3.4,196,196,18S2 C1 completed,post_fold_eps0001 == entrapped
+n_recurrent_eps0001,§3.4,42,42,18S2 C1 completed,post_fold_eps0001 == recurrent
+n_undetermined_eps0001,§3.4,2,2,18S2 C1 completed,post_fold_eps0001 == undetermined
+recurrent_fold_ratio_range,§3.4,0.197–0.425,"(np.float64(0.1971814007218836), np.float64(0.424990984058782))",18S2,fold_ratio of recurrent sets (eps 0.001)
+recurrent_entrapment_over_fold,§3.4,1.03–1.49,"(np.float64(1.0290540959428789), np.float64(1.4918555144508203))",18S2,"entrapment / fold, recurrent sets"
+recurrent_margin_lt1,§3.4,29/42,29,18S2,margin_eps0001 < 1 among recurrent
+entrapped_margin_lt1,§3.4,0/196,0,18S2,margin_eps0001 < 1 among entrapped
+entrapped_margin_range,§3.4,1.04–1.19,"(np.float64(1.0379464865953612), np.float64(1.1932830253537825))",18S2,"margin_eps0001, entrapped"
+rho_margin_instant_tolerance,§3.4,-0.96,-0.9625638116846286,18S2,"Spearman(instant_over_static, margin_eps0001), recurrent"
+grid_ratio_split,§3.4,0.322 / 0.330,"(np.float64(0.3222402593341895), np.float64(0.3298971872496986))",18S2 D1 completed,max fold ratio with margin >= 1 / min with margin < 1
+orbit_ref_memory_A,§3.4,0.11–0.13,,18S3 S3_cases.csv,"reference case, memory host: Amin_last - A_at_removal"
+orbit_122_memory_A,§3.4,1.03,1.030954919768218,18S3,set 122 memory-entrapped case: Amin_last
+orbit_122_instant_Hmin,§3.4,0.03,0.0292123515018878,18S3,instant Hmin_last
+orbit_122_memory_Hmin,§3.4,0.88,0.8789624865207797,18S3,memory Hmin_last
+orbit_peak_ref,§3.4/Fig 4,0.533,0.5327908482753824,18S3 S3_cases.csv,reference_instant_entrapped: plaque peak
+orbit_peak_122_recurrent,§3.4/Fig 4,0.755,0.7548241699012632,18S3 S3_cases.csv,set122_recurrent: plaque peak
+orbit_peak_122_entrapped,§3.4/Fig 4,1.062,1.062182162452558,18S3 S3_cases.csv,set122_memory_entrapped: plaque peak
+rec_sets_lose_attachment,§3.4,35/35,35,20A A2_recurrent_sets.csv,memory host D_end > 0.01
+rec_sets_end_entrapped,§3.4,35/35,35,20A A2,memory host final_state entrapped
+rec_first_loss_median_range,§3.4,9 (4–26),9.0,20A A2,memory host cycle_D_001 median (range)
+rec_entrapped_median_range,§3.4,17 (12–33),17.0,20A A2,memory host cycle_entrapped median (range)
+rec_instant_first_loss_range,§3.4,2–3,"(np.int64(2), np.int64(3))",20A A2,instant host cycle_D_001 range
+rec_instant_entrapped_range,§3.4,2–14,"(np.int64(2), np.int64(14))",20A A2,instant host cycle_entrapped range
+set122_low_peak,§3.4,0.603,0.6028259902826717,20A A1_cases.csv,set122_low peak
+set122_low_instant_first_loss,§3.4,5,5.0,20A A1,"instant, delta 0.001"
+set122_low_instant_entrapped,§3.4,31,31.0,20A A1,"instant, delta 0.001"
+set122_low_memory_loss_all_delta,§3.4,0,0.0,20A A1,"memory host D_end, max over delta 0.0003-0.003"
+damage_margin_sample,§3.4,1.09–1.22,"(np.float64(1.094094806949245), np.float64(1.2163696296717008))",20B B1_damage_tolerance.csv,18C: damage_margin min-max
+damage_margin_lt1_sample,§3.4,0/240,0,20B,18C: damage_margin < 1
+entrapment_margin_lt1_sample,§3.4,31,31,20B,18C: entrapment_margin < 1
+damage_margin_grid,§3.4,1.07–1.19,"(np.float64(1.0746989150112425), np.float64(1.1939955443956969))",20B B1_damage_tolerance.csv,18D: damage_margin min-max
+damage_margin_lt1_grid,§3.4,0/242,0,20B,18D: damage_margin < 1
+entrapment_margin_lt1_grid,§3.4,47,47,20B,18D: entrapment_margin < 1
+damage_margin_overall_pct,§1/§3.4,7.5–21.6%,"(np.float64(1.0746989150112425), np.float64(1.2163696296717008))",20B,"all 482 sites, gain %"
+n_damage_sites,§1/§3.4,482,482,20B,rows (240 + 242)
+slow_damage_over_fold,§3.4,1.000–1.002,"(np.float64(1.0000896767895067), np.float64(1.0016106109502325))",20B,"damage_eps001 / fold_eps001, sites with a fold (467)"
+instant_damage_over_uup,§3.4,1.04–1.07,"(np.float64(1.042154215276241), np.float64(1.06732167750597))",20B,"damage_instant / u_up, all sites"
+r003_n_sets,§3.4,78,78,20C C1_r003.csv,rows
+r003_entrapped_past_fold,§3.4,78/78,78,20C,post_fold_r003 == entrapped
+r003_margin_range,§3.4,1.10–1.22,"(np.float64(1.0978206168667444), np.float64(1.217210743445637))",20C,margin_r003 min-max
+r003_formerly_lt1,§3.4,30,30,20C,margin_r1 < 1
+r003_fold_ratio_to_r1,§3.4,1.005–1.053,"(np.float64(1.0054157501411525), np.float64(1.052925925990414))",20C,fold_r003 / fold_eps001
+r003_instant_ratio_to_r1,§3.4,0.44–1.04,"(np.float64(0.43816682534245116), np.float64(1.0375592348928497))",20C,instant_r003 / instant
+onset_instant_q25_q75,§3.5,1–3,,Exp 12 no_therapy_onset.csv,"instant, mean 0.50, CV 0.30: onset IQR"
+onset_memory_converted,§3.5,93%,0.93,Exp 12,"eps=0.01, mean 0.50, CV 0.30: fraction converted"
+onset_memory_median_iqr,§3.5,74 (41–94),74.0,Exp 12,eps=0.01: onset median (IQR)
+no_spontaneous_remission,§3.5,0,0.0,Exp 12,"max remission_intervals_per_site, all hosts"
+lag1_memory_20,§3.5,0.23–0.25,,Exp 16 Figure4_E_F_data.csv,"matched, CV 0.15, target 0.2: memory hosts lag-1"
+lag1_instant_20,§3.5,0.01,0.0093200688528008,Exp 16,"instant, target 0.2"
+top10_memory_20,§3.5,0.84–0.87,,Exp 16,"memory hosts top10_share, target 0.2"
+top10_instant_20,§3.5,0.77,0.7732782808997298,Exp 16,"instant top10_share, target 0.2"
+lag1_memory_50,§3.5,0.54–0.62,,Exp 16 Figure4_E_F_data.csv,"matched, CV 0.15, target 0.5: memory hosts lag-1"
+lag1_instant_50,§3.5,0.26,0.2605959903039919,Exp 16,"instant, target 0.5"
+top10_memory_50,§3.5,0.39–0.40,,Exp 16,"memory hosts top10_share, target 0.5"
+top10_instant_50,§3.5,0.34,0.3367051716458357,Exp 16,"instant top10_share, target 0.5"
+D_irr,§3.6,0.079,0.078775596,Exp 09 summary.csv,D_irr (analytic)
+D_spont,§3.6,0.585,0.585299026875,Exp 09 summary.csv,D_spont (analytic)
+lemma_max_error,§3.6,5e-15,4.773959005888173e-15,Exp 09 lemma_check.csv,max |simulated - analytic| equilibria at u + gamma D
+natural_history_instant_0.55,§3.6,0.69,0.689301299062559,Exp 09 fig09_02,"instant, peak 0.55, D after 100 cycles"
+natural_history_eps=0.01_0.55,§3.6,0.00,0.0,Exp 09 fig09_02,"eps=0.01, peak 0.55, D after 100 cycles"
+natural_history_eps=0.01_0.62,§3.6,0.66,0.6622436647540271,Exp 09 fig09_02,"eps=0.01, peak 0.62, D after 100 cycles"
+reach_hygiene_eps=0.01_r0.03,§3.6,0.07,0.07,Exp 09 treatment_ladder_Dmax.csv,"hygiene, eps=0.01, r=0.03"
+reach_hygiene_eps=0.01_r1,§3.6,0.07,0.07,Exp 09 treatment_ladder_Dmax.csv,"hygiene, eps=0.01, r=1.0"
+reach_hygiene_instant_r0.03,§3.6,0.07,0.07,Exp 09 treatment_ladder_Dmax.csv,"hygiene, instant, r=0.03"
+reach_hygiene_instant_r1,§3.6,0.07,0.07,Exp 09 treatment_ladder_Dmax.csv,"hygiene, instant, r=1.0"
+reach_debridement_eps=0.01_r0.03,§3.6,0.52,0.52,Exp 09 treatment_ladder_Dmax.csv,"debridement, eps=0.01, r=0.03"
+reach_debridement_eps=0.01_r1,§3.6,0.27,0.27,Exp 09 treatment_ladder_Dmax.csv,"debridement, eps=0.01, r=1.0"
+reach_debridement_instant_r0.03,§3.6,0.58,0.58,Exp 09 treatment_ladder_Dmax.csv,"debridement, instant, r=0.03"
+reach_debridement_instant_r1,§3.6,0.54,0.54,Exp 09 treatment_ladder_Dmax.csv,"debridement, instant, r=1.0"
+reach_repeated_debridement_eps=0.01_r0.03,§3.6,0.59,0.59,Exp 09 treatment_ladder_Dmax.csv,"repeated debridement, eps=0.01, r=0.03"
+reach_repeated_debridement_eps=0.01_r1,§3.6,0.32,0.32,Exp 09 treatment_ladder_Dmax.csv,"repeated debridement, eps=0.01, r=1.0"
+reach_repeated_debridement_instant_r0.03,§3.6,0.58,0.58,Exp 09 treatment_ladder_Dmax.csv,"repeated debridement, instant, r=0.03"
+reach_repeated_debridement_instant_r1,§3.6,0.54,0.54,Exp 09 treatment_ladder_Dmax.csv,"repeated debridement, instant, r=1.0"
+reach_structural_correction_eps=0.01_r0.03,§3.6,0.80,0.8,Exp 09 treatment_ladder_Dmax.csv,"structural correction, eps=0.01, r=0.03"
+reach_structural_correction_eps=0.01_r1,§3.6,0.80,0.8,Exp 09 treatment_ladder_Dmax.csv,"structural correction, eps=0.01, r=1.0"
+reach_structural_correction_instant_r0.03,§3.6,0.80,0.8,Exp 09 treatment_ladder_Dmax.csv,"structural correction, instant, r=0.03"
+reach_structural_correction_instant_r1,§3.6,0.80,0.8,Exp 09 treatment_ladder_Dmax.csv,"structural correction, instant, r=1.0"
+single_reach_r1_memory,§3.6,0.27–0.30,"(np.float64(0.27), np.float64(0.3))",Exp 09 fig09_04,"single debridement reach at r = 1, memory hosts"
+tolerance_drop_per_0.1D,§3.6,0.09,0.09285714285714276,Exp 09 post_therapy_thresholds.csv,"eps=0.01, A0=0: slope of tolerated peak on D, x 0.1"
+c_third_stage_disappears,§3.6,0.48,0.47983847946004854,Exp 13 stage_boundaries.csv,c at which D_spont reaches 1 (linear interpolation)
+hygiene_only_stage_share,§3.6,192/301 (64%),0.6378737541528239,Exp 14 E_summary.csv,stage 1 exists / bistable at u >= 0
+brushing_max_threshold_diff,Appendix,0.005,0.0050000000000000044,Exp 10 checks_and_summary.csv,max |threshold explicit - averaged| (grid step 0.005)
+rk4_vs_lsoda_theta,Appendix,6.6e-07,6.630334014046113e-07,Exp 07 validation_vs_LSODA.csv,max |theta| difference
+mult_eps03_T60_120,§3.1,0.004–0.018,,18A A1,"|multiplier - 1| at the fold, eps 0.3, T 60-120"
+memory_gain_slow_range,§1/§3.1,1.5–15.8%,"(np.float64(1.0146860636220902), np.float64(1.1577009710336947))",18A A1,"memory hosts with eps <= 0.01: over_instant min-max, as % gain"
+memory_gain_slow_max_at,§3.1,"T = 40, ε = 0.01",,18A A1,"argmax over_instant, eps <= 0.01"
+ab_eps03_T60,§3.1,4.5e+03,4456.250739856105,18A A1,"normal_form_ab, eps=0.3, T=60 (multiplier at fold within 0.006 of 1)"
+mult_eps03_T160,§3.1,1.19,1.1902299964968186,18A A1,"multiplier_at_fold, eps=0.3, T=160 (fold not resolved)"
+grid14C_gap_range,§3.1,0.001–0.013,"(np.float64(0.0008713257217212167), np.float64(0.012552100692249324))",18A A1,"grid14C - exact threshold, memory hosts with a 14C value (grid step 0.01)"
+grid14C_n,§3.1,45,45,18A A1,memory-host rows with a 14C grid value
+slow_time_within_eps001,§3.3,9%,0.08522559716897682,18B B1,"max over eps <= 0.01 of (eps T N / value at eps 0.001) - 1, x = 1e-5"
+damaging_lead_eps0.03,§3.3,18 intervals (32.4 memory times),18.0,18B B1,"conversion - first damaging recall at x = 1e-5, eps=0.03"
+inflamed_share_eps0.01,§3.3,0.04–0.36,"(np.float64(0.036684782608695655), np.float64(0.358974358974359))",18B B1,"first_inflamed_recall / conversion_cycle, eps = 0.01"
+inflamed_share_eps0.03,§3.3,0.01–0.33,"(np.float64(0.012048192771084338), np.float64(0.3333333333333333))",18B B1,"first_inflamed_recall / conversion_cycle, eps = 0.03"
+lowband_inflamed_eps0.01,§3.3,0.08%,0.0008286888439351869,18A A2_branch_T60.csv,eps=0.01: (fold - lowest stable-branch peak with H at removal > 0.5) / fold
+lowband_inflamed_eps0.03,§3.3,0.7%,0.007112288312283991,18A A2_branch_T60.csv,eps=0.03: (fold - lowest stable-branch peak with H at removal > 0.5) / fold
+lowband_inflamed_eps0.1,§3.3,4.1%,0.040696855137194746,18A A2_branch_T60.csv,eps=0.1: (fold - lowest stable-branch peak with H at removal > 0.5) / fold
+n_recurrent_eps001,§3.4,35,35,18S2 C1,post_fold_eps001 == recurrent
+recurrent_margin_lt1_eps001,§3.4,29,,18S2 C1,recurrent at eps 0.01 with margin_eps001 < 1
+entrapped_margin_lt1_eps001,§3.4,2,,18S2 C1,entrapped at eps 0.01 with margin_eps001 < 1
+grid_n_no_fold,§3.4,15,,18S2 D1,grid points with no fold (low branch entrapped)
+grid_n_bistable,§2,242,242,18S2 D1,grid points (all bistable)
+sample_n_excluded,§2,61,61,Exp 14 E_sample_results.csv,sets without a diseased state at baseline 0.43 u_up
+sample_excluded_ratio_range,§2,0.43–0.92,"(np.float64(0.43003613993868733), np.float64(0.9214910977499372))",Exp 14,u_down/u_up of excluded sets
+sample_included_ratio_max,§2,0.425,0.424990984058782,Exp 14,max u_down/u_up of included sets
+r003_instant_ratio_formerly_lt1,§3.4,0.44–0.84,"(np.float64(0.43816682534245116), np.float64(0.8352060019320321))",20C,instant_r003 / instant in the sets with margin_r1 < 1
+r003_instant_rose,§3.4,35,,20C,sets where the instant threshold rose at r = 0.03
+n_sites_with_fold,§3.4,467,467,20B,sites with a fold
+r003_not_reexamined_lt1,§3.4,1,1,18S2 C1 vs 20C,sample sets with margin_eps001 < 1 not in 20C
+lowband_damaging_eps0.1,§3.4,1.9%,0.01936890007105179,18A A2_branch_T60.csv,eps=0.1: (fold - lowest stable-branch peak with H at removal > h_D) / fold
+lowband_damaging_eps0.3,§3.4,1.4%,0.014229322596932567,18A A2_branch_T60.csv,eps=0.3: (fold - lowest stable-branch peak with H at removal > h_D) / fold
+H_removal_at_fold_slow,§3.4,0.50–0.56,"[0.501677571928465, 0.513543122774528, 0.5586567213362372]",18A A2_branch_T60.csv,"H at removal at the fold, eps = 0.001-0.01, T = 60"
+reachcap_debridement_eps=0.01_r0.03,§3.6,0.52,0.52,Exp 09 treatment_ladder_Dmax.csv,"debridement, eps=0.01, r=0.03, capped below D_spont (0.58)"
+reachcap_debridement_instant_r0.03,§3.6,0.58,0.58,Exp 09 treatment_ladder_Dmax.csv,"debridement, instant, r=0.03, capped below D_spont (0.58)"
+reachcap_repeated_debridement_eps=0.01_r0.03,§3.6,0.58,0.58,Exp 09 treatment_ladder_Dmax.csv,"repeated debridement, eps=0.01, r=0.03, capped below D_spont (0.58)"
+reachcap_repeated_debridement_instant_r0.03,§3.6,0.58,0.58,Exp 09 treatment_ladder_Dmax.csv,"repeated debridement, instant, r=0.03, capped below D_spont (0.58)"
+reach_above_dspont_rows,§3.6,23,23,Exp 09 treatment_ladder_Dmax.csv,ladder rows with D_max_resolved > D_spont (artefact)
+x21_n_excluded,§3.4,61,61,21A A1_unfiltered.csv,excluded sets analysed
+x21_excl_ratio_range,§3.4,0.43–0.92,,21A,u_down/u_up of the excluded sets
+x21_excl_entr_margin_range,§3.4,0.54–0.89,,21A,"entrapment margin (eps 0.01), excluded sets"
+x21_excl_entr_lt1,§3.4,61/61,,21A,excluded sets with entrapment margin < 1
+x21_excl_damage_margin_range,§3.4,1.12–1.21,,21A,"damage margin, excluded sets"
+x21_excl_damage_lt1,§3.4,0/61,,21A,excluded sets with damage margin < 1
+x21_excl_no_fold,§3.4,25,,21A,excluded sets without a fold (low orbit entrapped directly)
+x21_excl_instant_over_static,§3.4,1.6–7.5,,21A,"instant entrapment threshold / u_up, excluded sets"
+x21_n_all_sets,§3.4,543,543,20B + 21A,sampled sets (all 301 minus reference duplicate) + grid points with a damage margin
+x21_all_damage_pct,abstract/§3.4,7.5–21.6%,"(np.float64(1.0746989150112425), np.float64(1.2163696296717008))",20B + 21A,damage margin - 1 over all sampled sets and grid points
+x21_panel_n_sets,§3.4,12,,21B,sets in the eps x T panel
+x21_panel_damage_min,§3.4,1.011,1.0111767549668635,21B,smallest damage margin over the eps x T panel
+x21_panel_damage_min_at,§3.4,"ε = 0.3, T = 120",,21B,argmin
+x21_panel_damage_lt1,§3.4,0/432,,21B,panel combinations with damage margin < 1
+x21_panel_damage_max,§3.4,1.348,,21B,largest damage margin over the panel
+x21_damage_before_fold_range,§3.4,0.841–0.999,,21B,damage threshold / fold where below 0.999
+x21_damage_before_fold_n,§3.4,132/387,,21B,panel combinations with a fold where damage starts below the fold
+x21_slow_longT_damage_over_fold,§3.4,1.000–1.003,,21B,"damage/fold, eps 0.01, T >= 40"
+x21_horizon_eps0001,§3.4,2.5%,0.025476469852549366,21B B_horizon.csv,"reference set, T 60, eps 0.001: fall of the damage threshold when the horizon is tripled"
+x21_ref_T30_eps0.001,§3.2,1.225,1.2246716754003597,21B,"reference set, T = 30, eps = 0.001: damage margin"
+x21_ref_T30_eps0.1,§3.2,1.188,1.1876373445043562,21B,"reference set, T = 30, eps = 0.1: damage margin"
+x21_capped_min,§3.4,1.011,1.0111767549668635,21B,"damage margin with the memory threshold capped at its fold, min over the panel"
+x21_eps0001_row_raw,Fig A4,1.08–1.17,,21B,eps 0.001 row of Fig A4B before capping (min over sets per T: range)
+x21_slow_over_fold_max,§3.4,1.098,1.0978212963486378,21B,max damage/fold for eps <= 0.003 (finite-horizon overshoot)
+x21_excl_instant_damage_over_uup,§3.4,1.05–1.08,,21A,"instant damage threshold / u_up, excluded sets"
+x21_excl_fold_n,§3.4,36,,21A,excluded sets with a fold
+x21_h3_n,§3.4,35,35,Exp 21 horizon check (horizon3_low_cells.csv),"21B cells with damage margin < 1.05, recomputed with 3x horizon"
+x21_h3_min,§3.4,1.011,1.0111515680478398,Exp 21 horizon check,smallest damage margin with 3x horizon
+x21_h3_lt1,§3.4,0/35,,Exp 21 horizon check,cells with margin < 1 at 3x horizon
+x21_hd_delta_n,§3.4,59,,21C,sets in the h_D/delta analysis
+x21_hd_delta_range,§3.4,1.08–1.23,,21C,damage margin over h_D 0.5-0.9 and delta 0.0001-0.003
+x21_hd_delta_lt1,§3.4,0/472,,21C,set-conditions with damage margin < 1
+x21_r003_sample_n,§3.4,79,,21D,sampled sets at r = 0.03
+x21_r003_sample_entr_range,§3.4,1.10–1.22,,21D,"entrapment margin r = 0.03, sampled sets"
+x21_r003_grid_n,§3.4,67,,21D,grid points at r = 0.03
+x21_r003_grid_formerly_lt1,§3.4,47,,21D,grid points with entrapment margin < 1 at r = 1
+x21_r003_grid_still_lt1,§3.4,18,,21D,"of these, entrapment margin still < 1 at r = 0.03"
+x21_r003_grid_still_ratio,§3.4,0.54–0.86,,21D,u_down/u_up of those
+x21_r003_grid_still_margin,§3.4,0.48–0.97,,21D,their entrapment margin at r = 0.03
+x21_r003_grid_recurrent,§3.4,3,,21D,grid points recurrent past the fold at r = 0.03
+x21_r003_damage_range,§3.4,1.09–1.22,,21D,"damage margin at r = 0.03, all"
+x21_r003_damage_lt1,§3.4,0/146,,21D,damage margin < 1 at r = 0.03
+x21_r003_n,§3.4,146,146,21D,sampled sets + grid points at r = 0.03
+x21_E_conditions,§3.5,63,,21E,"conditions with treatment on detection (regular and constant plaque, 3 hosts)"
+x21_E_switches_max,§3.5,1,,21E,max on/off switches of activity over 150 intervals
+x21_cut_lt1,§3.4,31/59,"{0.4: 31, 0.5: 31, 0.6: 31}",21F,"sets with entrapment margin < 1, identical at cut-offs 0.4, 0.5, 0.6"
+x21_cut_max_change,§3.4,0.004,0.004407481422442294,21F,largest change of a set's margin across cut-offs
+x22_alpha0_fold_ref,§3.4,0.72,0.720406811578592,alpha0.py (alpha0_panel.csv),static upward fold of the reference set at alpha = 0
+x22_n,§3.4,72,72,alpha0.py,panel sets x recall intervals (eps = 0.01 rows of 21B)
+x22_n_sets,§3.4,12,,alpha0.py,panel sets
+x22_no_fold,§3.4,5,,alpha0.py,panel sets with no fold at alpha = 0
+x22_a0_damage_over_uup,§3.4,1.4–3.3,,alpha0.py,alpha = 0 damage threshold / static fold u_up of the adapting host
+x22_mem_over_a0,§3.4,0.47–0.79,,alpha0.py,memory host (eps = 0.01) damage threshold / alpha = 0
+x22_inst_over_a0,§3.4,0.41–0.71,,alpha0.py,instant host damage threshold / alpha = 0
+x22_recovered,§3.4,5–32%,,alpha0.py,share of the instant host's damage-threshold deficit relative to alpha = 0 recovered by slow memory
+x22_ref_T60_a0,§3.4,0.798,0.7980859486041172,alpha0.py,"reference set, T = 60: alpha = 0 damage threshold"
+x22_ref_T60_mem,§3.4,0.571,0.5705170247324878,alpha0.py / 21B,"reference set, T = 60: memory host damage threshold"
+x22_ref_T60_inst,§3.4,0.493,0.492648955107675,alpha0.py / 21B,"reference set, T = 60: instant host damage threshold"
+x22_a0_entr_over_uup,§3.4,3–20,,alpha0.py,alpha = 0 entrapment threshold / u_up of the adapting host
+cl_ex575_inflamed_years,clinical §3.2,3.0,3.011635865845311,Exp 07 fig07_01,interval x 100 days / 365.25 (illustrative mapping)
+cl_ex575_damaging_years,clinical §3.2,5.5,5.475701574264202,Exp 07 fig07_01,interval x 100 days / 365.25 (illustrative mapping)
+cl_ex575_entrapped_years,clinical §3.2,8.8,8.761122518822724,Exp 07 fig07_01,interval x 100 days / 365.25 (illustrative mapping)
+cl_rec_first_loss_years,clinical §3.3,2.5,2.4640657084188913,20A A2,"median first-loss interval of recurrent sets, in years"
+cl_rec_entrapped_years,clinical §3.3,4.7,4.654346338124572,20A A2,"median entrapment interval of recurrent sets, in years"
+cl_rec_instant_first_loss_years,clinical §3.3,0.5–0.8,,20A A2,"instant host first-loss interval range, in years"
+cl_damaging_lead_eps001_years,clinical §3.2,4.1,,18B B1,"lead of first damaging recall at eps 0.01, x = 1e-5, in years"
+cl_onset_memory_median_years,clinical §3.5,20.3,,Exp 12,"median onset (eps 0.01, mean 0.50, CV 0.30), in years"
+cl_onset_instant_years,clinical §3.5,0.3–0.8,,Exp 12,"instant onset IQR, in years"
+cl_horizon_years,clinical §2,27.4,27.378507871321013,definition,100-interval follow-up in years
+cl_set122_low_instant_first_loss_years,clinical §3.3,1.4,,20A A1,"set 122 low peak, instant first loss, years"
+cl_ref_damage_mem_T30,clinical §3.1,1.36,,21B via alpha0_panel.csv,"reference set, eps 0.01, T = 30: damage threshold / u_up"
+cl_ref_damage_inst_T30,clinical §3.1,1.16,,21B via alpha0_panel.csv,"reference set, instant, T = 30: damage threshold / u_up"
+cl_T30_months,clinical §3.1,2,,definition,T = 30 in months (60 units ~ 100 days)
+cl_ref_damage_mem_T60,clinical §3.1,1.22,,21B via alpha0_panel.csv,"reference set, eps 0.01, T = 60: damage threshold / u_up"
+cl_ref_damage_inst_T60,clinical §3.1,1.05,,21B via alpha0_panel.csv,"reference set, instant, T = 60: damage threshold / u_up"
+cl_T60_months,clinical §3.1,3,,definition,T = 60 in months (60 units ~ 100 days)
+cl_ref_damage_mem_T120,clinical §3.1,1.11,,21B via alpha0_panel.csv,"reference set, eps 0.01, T = 120: damage threshold / u_up"
+cl_ref_damage_inst_T120,clinical §3.1,1.01,,21B via alpha0_panel.csv,"reference set, instant, T = 120: damage threshold / u_up"
+cl_T120_months,clinical §3.1,7,,definition,T = 120 in months (60 units ~ 100 days)

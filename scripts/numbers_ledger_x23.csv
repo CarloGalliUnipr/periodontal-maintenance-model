@@ -1,0 +1,74 @@
+key,section,value_printed,value_raw,source,derivation
+x23_n_recurrent,§2.4/§3.3,35,35,23A A1_milestones_all.csv,recurrent sets (eps 0.01) at the midpoint
+x23_r1_mem_det_losing,§3.3,35/35,35,23A,"r 1, eps 0.01, on detection: D_end > 0.01"
+x23_r1_mem_det_first_loss_median,§3.3,9,9.0,23A,"r 1, eps 0.01, on detection: median first recall with D > 0.01"
+x23_r1_mem_none_first_loss_median,§3.3,9,9.0,23A,"r 1, eps 0.01, no debridement: same"
+x23_r1_onset_unchanged_sets,§3.3,26/35,26,23A,"sets whose first-loss recall is identical with and without debridement on detection (r 1, eps 0.01)"
+x23_r1_mem_det_onset_delay_max,§3.3/§4.2,1,1,23A,"largest delay of the first-loss recall with debridement on detection (r 1, eps 0.01)"
+x23_r1_inst_det_onset_delay_max,§3.3,2,2,23A,same for the instant host
+x23_r1_mem_D100,§3.3,0.58 against 0.64,,23A,"median D after 100 recalls, on detection against none (r 1, eps 0.01)"
+x23_r1_mem_none_entrapped_median,§3.3,17,17.0,23A,"r 1, eps 0.01, no debridement: median entrapment recall"
+x23_r1_mem_det_entrapped_median,§3.3,59,59.0,23A,"r 1, eps 0.01, on detection: median entrapment recall"
+x23_r1_mem_none_entrapped_years,§3.3,4.7,4.654346338124572,23A,"same, in years"
+x23_r1_mem_det_entrapped_years,§3.3,16,16.153319644079396,23A,"same, in years"
+x23_r1_mem_det_entrapped_all,§3.3,35/35,,23A,"r 1, eps 0.01, on detection: entrapped at the end of follow-up"
+x23_r1_inst_det,§3.3,"35/35 lose, 35/35 entrapped",,23A,"r 1, instant, on detection ('behaved alike')"
+x23_r003_mem_det_entrapped,§3.3,0/35,,23A,"r 0.03, eps 0.01, on detection: entrapped ('kept every site out')"
+x23_r003_mem_det_losing,abstract/§3.3/§4.4,11/35,11,23A,"r 0.03, eps 0.01, on detection: D_end > 0.01"
+x23_r003_mem_det_held,abstract,24/35,24,23A,"r 0.03, eps 0.01, on detection: D_end <= 0.01 (attachment loss stopped)"
+x23_r003_mem_det_first_loss,§3.3,18 (12–125),18.0,23A,median (range) first-loss recall among those losing
+x23_r003_mem_det_first_loss_years,§3.3,5,4.9281314168377826,23A,"same median, in years"
+x23_r003_mem_det_bleeding,§3.3,"28 recurrent, 6 intermittent, 1 low; median share of inflamed recalls 0.98",,23A,"r 0.03, eps 0.01, on detection: final states ('bleeding at almost every recall')"
+x23_r003_mem_det_losing_quarter,§3.3,3 of 35,,23A,"r 0.03, eps 0.01, on detection, position q25: D_end > 0.01"
+x23_r003_mem_det_losing_three_quarters,§3.3,13 of 35,,23A,"r 0.03, eps 0.01, on detection, position q75: D_end > 0.01"
+x23_r003_inst_det_losing,abstract/§3.3/§4.4,35/35,,23A,"r 0.03, instant, on detection: D_end > 0.01"
+x23_r003_inst_det_held,abstract,0,,23A,"r 0.03, instant, on detection: D_end <= 0.01 ('none of 35')"
+x23_r003_inst_det_first_loss_median,§3.3,4,4.0,23A,"r 0.03, instant, on detection: median first-loss recall"
+x23_r003_inst_det_bleeding,§4.4,1.00,,23A,"r 0.03, instant, on detection: median share of inflamed recalls"
+x23_debridement_never_worse,§3.3/A.3,0 + 0,,23A,"site-runs where debridement on detection increased D_end over none, and every recall over on detection"
+x23_every_vs_detection_maxdiff,§3.3,2.3e-03,,23A,"max |D_end every recall - on detection| at the midpoint, all hosts and r"
+x23_anchor_exp20,A.3,"35, 35, 35, 9, 17",,23A vs Exp 20A A2,"no debridement, r 1: n, losing, entrapped, median first loss, median entrapment (Exp 20: 35, 35, 35, 9, 17)"
+x23_anchor_exp20_sets_identical,A.3,35/35,35,23A vs Exp 20A A2,sets with the same first-loss recall in Exp 20 and 23 (no debridement)
+x23B_0575_same_warning,§3.2,True,,23B B1_milestones.csv,"r 1, eps 0.01, peak 0.575, delta 0.001: first inflamed, first damaging and first-loss recalls equal with and without debridement"
+x23B_0575_entrapment_delay,§3.2,29,29.0,23B,on-detection minus no-debridement entrapment recall
+x23B_0575_entrapment_delay_years,§3.2,8,7.939767282683094,23B,"same, in years"
+x23B_0575_r003_state,§3.2,"low, D 0.00",,23B,"r 0.03, peak 0.575, on detection: final state ('below tolerance')"
+x23B_062_r003_onset_delay,§3.2,38,38.0,23B,"r 0.03, peak 0.62: delay of the first-loss recall with debridement on detection"
+x23B_062_r003_onset_delay_years,§3.2,10,10.403832991101984,23B,"same, in years"
+x23B_062_r003_D150,§3.2,0.36 against 0.81,,23B,"r 0.03, peak 0.62: D after 150 recalls, on detection against none"
+x23_D001_mm,§2.3,0.1,0.13,definition,D = 0.01 in mm on the 13-mm reading
+x23_Ddet_mm,§2.3,2,1.95,definition,D = 0.15 in mm on the 13-mm reading
+x23_r1_mem_det_Ddet_median,§3.3,33,33.0,23A per_cycle,"r 1, eps 0.01, on_detection: median first recall with D > 0.15"
+x23_r1_mem_det_Ddet_years,§3.3,9.0,9.034907597535934,23A per_cycle,"same, in years"
+x23_r1_mem_none_Ddet_median,§3.3,27,27.0,23A per_cycle,"r 1, eps 0.01, none: median first recall with D > 0.15"
+x23_r1_mem_none_Ddet_years,§3.3,7.4,7.392197125256673,23A per_cycle,"same, in years"
+x23_r1_inst_det_first_loss_median,§3.3,3,3.0,23A,"r 1, instant, on detection: median first recall with D > 0.01"
+x23_r1_inst_det_entrapped_median,§3.3,113,113.0,23A,"r 1, instant, on detection: median entrapment recall"
+x23_r1_det_overtake_n,§3.3,33/35,33,23A per_cycle,"r 1, on detection: sets in which the memory host's D exceeds the instant host's at some recall (300 recalls)"
+x23_r1_det_overtake_median,§3.3,45,45.0,23A per_cycle,median first such recall
+x23_r1_det_overtake_years,§3.3,about 12,12.320328542094455,23A per_cycle,"same, in years"
+x23_r1_det_memmore_D100,§3.4,31 of 35,31,23A per_cycle,"r 1, on detection: sets with memory D > instant D at recall 100"
+x23_r1_det_D100_mem_vs_inst,§3.4,0.58 against 0.55,,23A per_cycle,"r 1, on detection: median D at recall 100, memory against instant"
+x23_r1_inst_D100,§3.4,0.67 to 0.55,,23A per_cycle,"r 1, instant: median D at recall 100, none to on detection"
+x23_r1_mem_D100_none_to_det,§3.4,0.64 to 0.58,,23A per_cycle,"r 1, eps 0.01: median D at recall 100, none to on detection"
+x23_r1_none_memmore_any,§3.4,0/35,0,23A per_cycle,"r 1, no debridement: sets with memory D > instant D at any recall"
+x23_r003_det_memmore_150,§3.4,0/35,0,23A per_cycle,"r 0.03, on detection: sets with memory D > instant D at any recall up to 150"
+x23_first_Ddet_any,§4.1,15,15,23A per_cycle,"earliest recall at which any recurrent site (any r, host, protocol) reaches D > 0.15"
+x23_first_Ddet_any_years,§4.1,4.1,4.1067761806981515,23A per_cycle,"same, in years"
+x23_D_monotone_violations,A.3,0,0,23A,on detection: cases in which D_end decreases from one peak position to the next
+x23_Dirr_mm,§4.6,1,1.027,definition,D_irr = 0.079 (math ledger) in mm on the 13-mm reading
+x23_Dspont_mm,§4.6,7.6,7.6049999999999995,definition,D_spont = 0.585 (math ledger) in mm on the 13-mm reading
+x23B_0575_r1_D100,§3.2,0.51 against 0.57,,23B,"reference set, r 1, peak 0.575: D after 100 recalls, on detection against none"
+x23C_recurrent_r1,§3.3,35,35,23C C1_state_by_r.csv,sets recurrent past the fold at r = 1
+x23C_recurrent_r0.5,§3.3,16,16,23C C1_state_by_r.csv,sets recurrent past the fold at r = 0.5
+x23C_recurrent_r0.3,§3.3,1,1,23C C1_state_by_r.csv,sets recurrent past the fold at r = 0.3
+x23C_recurrent_r0.2,§3.3,0,0,23C C1_state_by_r.csv,sets recurrent past the fold at r = 0.2
+x23C_recurrent_r0.1,§3.3,0,0,23C C1_state_by_r.csv,sets recurrent past the fold at r = 0.1
+x23C_recurrent_r0.05,§3.3,0,0,23C C1_state_by_r.csv,sets recurrent past the fold at r = 0.05
+x23C_recurrent_r0.03,§3.3,0,0,23C C1_state_by_r.csv,sets recurrent past the fold at r = 0.03
+x23C_fold_reproduction,A.3,9e-16,,23C,max |fold at r 1 - 18S fold|
+x23C_days_range,Fig A5,1.7–56,,definition,1/r in days over the r values scanned
+x23D_naive_slow_days,§2.4,0.3–1.5,,23D D1_experimental_gingivitis.csv,"slowly adapting hosts (eps 0.01, 0.003), A0 = 0, perfect hygiene, bleeding at day 21: days to H < 0.5, all r"
+x23D_history_days_max,§2.4,about 4,4.333333333333335,23D,"eps 0.01, r 1, A0 0.6, perfect hygiene: largest days to H < 0.5"
+x23D_instant_days_r1,§2.2/Fig A5,2.2–11.5,,23D,"instant host, r 1, perfect hygiene: days to H < 0.5"
+x23D_21_days_units,A.3,12.6,12.6,definition,21 days in model time units
