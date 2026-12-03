@@ -2,7 +2,7 @@
 
 Code, notebooks and exported data for:
 
-> Galli C, Meleti M, Calciolari E. **Why do maintained periodontal sites progress? Recall cycles, host adaptation and attachment loss in a model of supportive periodontal therapy.** Submitted for publication, 2026.
+> **Why do maintained periodontal sites progress? Recall cycles, host adaptation and attachment loss in a model of supportive periodontal therapy.** Publication draft
 
 The repository is the archived record of the paper. It holds the model as a Python package, the notebooks that ran every experiment, their exported data, the script that draws every figure, and ledgers that trace every number in the paper to its source. It is self-contained: nothing has to be fetched from elsewhere to rerun the experiments, redraw the figures or check the numbers. The model was first described in a companion study (Galli et al., submitted); the copy of the model package here is identical to the one used there.
 
