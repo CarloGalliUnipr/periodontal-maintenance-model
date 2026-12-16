@@ -2,7 +2,7 @@
 
 Code, notebooks and exported data for:
 
-> Galli C, Meleti M, Calciolari E. **When would slow host sensitization limit attachment loss? A model of periodontal maintenance.** Submitted to the *Journal of Theoretical Biology*.
+> Galli C, Meleti M, Calciolari E. **When would slow host sensitization limit attachment loss? A model of periodontal maintenance.** 
 
 The repository is the archived record of the paper. It holds the model as a Python package, the notebooks and scripts that ran every computational experiment, their exported data, and ledgers that trace every number in the paper to the export and file it comes from. Nothing has to be fetched from elsewhere to rerun the experiments or check the numbers.
 
