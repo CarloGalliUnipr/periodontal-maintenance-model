@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite the paper and this repository."
-title: "Periodontal maintenance model: recall cycles, host adaptation and attachment loss"
+title: "Periodontal maintenance model: slow host sensitization, recall cycles and attachment loss"
 type: software
-version: 1.0.0
-date-released: 2026-12-03          # update to the date of the GitHub release; add the Zenodo DOI once issued
+version: 1.1.0
+date-released: 2026-12-16          # update to the date of the GitHub release; add the Zenodo DOI once issued
 license: MIT
 repository-code: "https://github.com/CarloGalliUnipr/periodontal-maintenance-model"
 authors:
@@ -15,24 +15,23 @@ keywords:
   - periodontitis
   - supportive periodontal therapy
   - recall interval
-  - bleeding on probing
   - attachment loss
-  - trained immunity
-  - host adaptation
+  - innate immune memory
+  - host sensitization
   - dynamical systems
   - mathematical model
+  - saddle-node bifurcation
 abstract: >-
-  Python package, Colab notebooks, exported data, figure script and numbers ledgers for a dynamical model of a
-  periodontal site under supportive periodontal therapy, in which plaque regrows between recalls and is removed at
-  each visit, past inflammation lowers the inflammatory threshold through a slowly recovering response state, and
-  inflammation above a threshold causes attachment loss. Slowly and instantly adapting hosts with identical steady
-  states are compared to show how the recall interval, the return of subgingival microbial activity and the timing
-  of host adaptation shape the plaque a site tolerates, delayed conversion at an unchanged plaque peak and
-  attachment loss at sites that bleed at every recall, and how the effect of slow adaptation depends on the site's
-  inflammatory history. Research archive; not a clinical tool.
+  Python package, notebooks, scripts, exported data and numbers ledgers for a dynamical model of a periodontal site
+  under supportive periodontal therapy. Plaque regrows between recalls and is removed at each visit; past inflammation
+  lowers the inflammatory threshold through a slowly relaxing response state; inflammation above a threshold causes
+  attachment loss, which feeds back on the subgingival community. Slowly and instantly sensitizing hosts with identical
+  equilibria are compared to show when slow sensitization raises the plaque a site tolerates, how the recall map's
+  fold and the averaged map of the response state set that tolerance, how attachment loss can accrue inside the basin
+  of recovery, and how the effect reverses after a history of inflammation. Research archive; not a clinical tool.
 preferred-citation:
   type: article
-  title: "Why do maintained periodontal sites progress? Recall cycles, host adaptation and attachment loss in a model of supportive periodontal therapy"
+  title: "When would slow host sensitization limit attachment loss? A model of periodontal maintenance"
   authors:
     - family-names: Galli
       given-names: Carlo
@@ -43,5 +42,6 @@ preferred-citation:
     - family-names: Calciolari
       given-names: Elena
       orcid: "https://orcid.org/0000-0001-8781-1997"
+  journal: "Journal of Theoretical Biology"
   year: 2026
-  status: submitted                # add the journal once chosen; update with volume, pages and DOI on acceptance
+  status: submitted                # update with volume, pages and DOI on acceptance

@@ -1,0 +1,58 @@
+item,value,source,paper_location,current_text
+Reference p=0.575: first inflamed / damaging recall; first persistent interval,12 / 21 / 33,F_recall_audit.csv,"§3.2, Fig. 2 caption, S5.2",11/20/32 (fixed in set 1 main; SI S5 pending)
+"Reference p=0.575, delta=0.001: attachment loss from recall",28,F_recall_audit.csv,§3.2,27 (fixed)
+"Reference p=0.575 r=1: persistent from recall, none / debridement on detection",31 / 60 (delay 29),F_recall_audit.csv,§3.2,delay 29
+"Reference p=0.575 r=1: D at recall 100, none / debridement",0.57 / 0.51,F_recall_audit.csv,§3.2,0.57 / 0.51
+"Reference p=0.62 r=0.03: onset of loss, none / debridement",12 / 50 (delay 38),F_recall_audit.csv,§3.2,delay 38
+"Reference p=0.62 r=0.03: D at recall 150, none / debridement",0.81 / 0.36,F_recall_audit.csv,§3.2,0.81 / 0.36
+23A slow r=1 no debridement: median onset of loss,9.0,F_recall_audit.csv,§3.3 / S5.3,unchanged
+23A slow r=1 no debridement: median persistent,17.0,F_recall_audit.csv,§3.3 / S5.3,unchanged
+23A slow r=1 debridement: median persistent,59.0,F_recall_audit.csv,§3.3 / S5.3,unchanged
+23A instant r=1 debridement: median persistent,113.0,F_recall_audit.csv,§3.3 / S5.3,unchanged
+23A slow r=1 debridement: median recall to D>0.15,33.0,F_recall_audit.csv,§3.3 / S5.3,unchanged
+23A slow r=1 none: median recall to D>0.15,27.0,F_recall_audit.csv,§3.3 / S5.3,unchanged
+23A slow r=0.03 debridement: sets losing attachment by 300,11.0,F_recall_audit.csv,§3.3 / S5.3,unchanged
+23A slow r=0.03 debridement: median onset,18.0,F_recall_audit.csv,§3.3 / S5.3,unchanged
+23A r=1 debridement: median recall at which slow D first exceeds instant D,43.5,F_recall_audit.csv,"§3.5 para ""Persistent sensitization also influenced"", S5.4","45 -> change to 43.5 (or ""about 44"")"
+23A r=1 debridement: sets slow D > instant D at recall 100,31,F_recall_audit.csv,"§3.5, S5.4",31 (unchanged)
+"24C r=1: slow > instant by recall 40/100/150, inflamed vs every recall",217/239/240 both,E_summary.csv,"§3.5, S7.3",unchanged
+"24C r=0.03: slow > instant by 40/100/150, inflamed / every",1/35/63 / 1/34/61,E_summary.csv,S7.3 added sentence,matches
+"24C median debridements in 150 recalls, r=1 slow / instant (inflamed rule)",148 / 150,E_summary.csv,S7.3 added sentence,matches
+"32A matched profile kT=3, eps0.01: median asymptotic damage threshold / u_up at T 10, 30, 60, 120",1.273 / 1.233 / 1.219 / 1.209,A_recall_spacing.csv,§3.1 new,new
+"32A kT=3, eps0.01: median change T30->T120 (range over 12 sets)",-1.8% (-3.7 to -1.3%),A_recall_spacing.csv,§3.1 new,new
+"32A matched profile kT=3, instant: median asymptotic damage threshold / u_up at T 10, 30, 60, 120",1.245 / 1.094 / 1.054 / 1.031,A_recall_spacing.csv,§3.1 new,new
+"32A kT=3, instant: median change T30->T120 (range over 12 sets)",-5.7% (-6.8 to -4.8%),A_recall_spacing.csv,§3.1 new,new
+"32B panel at fixed k (kT=0.05T), eps0.01: median asymptotic damage threshold / u_up at T 10, 30, 60, 120",1.651 / 1.364 / 1.219 / 1.110,B_panel_memory_interval.csv,§3.1 contrast,21B finite: 1.36/1.22/1.11 slow; 1.16/1.05/1.01 instant (ref set)
+"32B panel at fixed k (kT=0.05T), instant: median asymptotic damage threshold / u_up at T 10, 30, 60, 120",1.517 / 1.156 / 1.054 / 1.010,B_panel_memory_interval.csv,§3.1 contrast,21B finite: 1.36/1.22/1.11 slow; 1.16/1.05/1.01 instant (ref set)
+"32A kT=3: median damage margin (eps0.01/instant) at T 10, 30, 60, 120",1.030 / 1.133 / 1.163 / 1.176,A_recall_spacing.csv,§3.1 new,new
+"32B asymptotic damage margin, 240 sampled sets: min / median / max",1.095 / 1.156 / 1.217,B_margins_sample.csv,"§3.4, abstract",1.094-1.216 (240); 1.07-1.19 (grid)
+"32B asymptotic damage margin, 242 grid points: min / median / max",1.075 / 1.156 / 1.193,B_margins_sample.csv,"§3.4, abstract",1.094-1.216 (240); 1.07-1.19 (grid)
+"32B max |finite-horizon margin - asymptotic margin| over delta 0.0003-0.01, horizons 100/300 (482 sets+points)",0.0078,B_margins_sample.csv,§2 / limitations,new: margins do not depend on delta or horizon
+32B panel 12 sets x 6 memory rates x 6 intervals: asymptotic margins below 1,0 of 432; min 1.011,B_panel_memory_interval.csv,§3.3/S5.4,"0/432, min 1.011 (finite)"
+32B panel median margin at T=60 for eps 0.001/0.003/0.01/0.03/0.1/0.3,1.163 / 1.163 / 1.163 / 1.159 / 1.126 / 1.059,B_panel_memory_interval.csv,§3.3 ranking by memory rate,"S5.1 ""we could not rank them"" -> replace"
+32B panel median margin at T=10/20/30 best memory rate,"T=10: eps0.3 (1.121), T=20: eps0.1 (1.188), T=30: eps0.1 (1.190), T=40: eps0.03 (1.183)",B_panel_memory_interval.csv,§3.3,new
+32B panel cells with unconverged asymptotic threshold,42,B_panel_memory_interval.csv,SI note,"eps 0.001 at T<=40, eps 0.003 at T=10"
+"32D crossover phi*: averaged map vs simulated, eps 0.001 (median; median error; Spearman)",0.417 vs 0.417; -0.001; rho 0.999 (n 240),D_averaged_map_criteria.csv,§3.4 new,new
+"32D crossover phi*: averaged map vs simulated, eps 0.003 (median; median error; Spearman)",0.434 vs 0.457; -0.025; rho 1.000 (n 240),D_averaged_map_criteria.csv,§3.4 new,new
+"32D crossover phi*: averaged map vs simulated, eps 0.01 (median; median error; Spearman)",0.460 vs 0.593; -0.124; rho 0.994 (n 240),D_averaged_map_criteria.csv,§3.4 new,new
+"32D crossover phi*: averaged map vs simulated, eps 0.03 (median; median error; Spearman)",0.473 vs 0.872; -0.421; rho 0.957 (n 214),D_averaged_map_criteria.csv,§3.4 new,new
+"32D months of plaque control after therapy, eps 0.003: map vs simulated (median)",15.1 vs 14.0,D_averaged_map_criteria.csv,§3.4 new,24B exp. decay: 14.3 / 2.9 / 0.5
+"32D months of plaque control after therapy, eps 0.01: map vs simulated (median)",4.2 vs 2.8,D_averaged_map_criteria.csv,§3.4 new,24B exp. decay: 14.3 / 2.9 / 0.5
+"32D months of plaque control after therapy, eps 0.03: map vs simulated (median)",1.3 vs 0.0,D_averaged_map_criteria.csv,§3.4 new,24B exp. decay: 14.3 / 2.9 / 0.5
+32D damaging-cycle boundary below basin boundary (A_d < A_s),240 of 240 sets,D_averaged_map_criteria.csv,§3.4 new (two boundaries),new
+32D eps->0 limit phi = A_d/A_dis: median (IQR),0.363 (0.327-0.405),D_averaged_map_criteria.csv,§3.4 new,new
+"32K damage margin (eps0.01/instant, D>0.01 in 100 recalls), 240 sets: median by law (p0 = thresholded)",p0: 1.1562 / p0.5: 1.0000 / p0.75: 1.0010 / p1: 1.0052 / p1.25: 1.0139 / p1.5: 1.0271 / p2: 1.0642 / p4: 1.1558,K_summary.csv,§3.3 damage-law condition; SI S6,"24A: thresholded 1.155, linear 1.005"
+"32K damage margins below 1, all laws",0 of 1920; min 1.00001,K_summary.csv,§3.3,new
+"32K burden below tolerance: D100 slow/instant median ratio at 0.9 x fold, p 0.5 / 1 / 2 / 4",0.2784 / 0.0924 / 0.0126 / 0.0003,K_burden_summary.csv,§3.3; SI S6,new
+32K burden: cells (law x fraction x set) where slow host accrued more,0 of 5760,K_burden_summary.csv,§3.3,new
+"32C never inflamed, r=1: median asymptotic margin over instant for eps 0.3/0.1/0.03/0.01/0.003/0.001; alpha=0",1.058 / 1.123 / 1.154 / 1.156 / 1.156 / 1.156; alpha0 1.583,C_summary_never_inflamed.csv,§2/§3.3 memory axis; Table 1,new
+"32C never inflamed, r=0.03: same",1.063 / 1.133 / 1.164 / 1.166 / 1.166 / 1.166; alpha0 1.822,C_summary_never_inflamed.csv,§3.3,new
+"32C after therapy r=1: median asymptotic margin at 0/1/3/6/12 months, eps0.03",1.012 / 1.110 / 1.154 / 1.154 / 1.154,C_summary_after_therapy.csv,§3.4 memory axis,new
+"32C after therapy r=1: same, eps0.01",0.739 / 0.919 / 1.041 / 1.110 / 1.151,C_summary_after_therapy.csv,§3.4,24D: 0.74 -> 1.15
+"32C after therapy r=1: same, eps0.003",0.562 / 0.647 / 0.752 / 1.002 / 1.032,C_summary_after_therapy.csv,§3.4,new
+32C after therapy r=1: eps0.1 and eps0.3 at every month,1.123 and 1.058 (no history cost),C_summary_after_therapy.csv,§3.4,new
+"32C after therapy r=1: sets with margin below 1 at 0/1/3/6/12 months, eps0.01 (of resolved)","189/230, 118/200, 70/200, 0/200, 0/200",C_summary_after_therapy.csv,§3.4,new
+"32C relapse during plaque control at 0.43 u_up (r=1), eps 0.3/0.1/0.03/0.01/0.003, by 1 month",1.7% / 3.3% / 4.6% / 16.7% / 28.3%,C_summary_after_therapy.csv,§3.4 new cost of long memory,new
+"32C relapse during plaque control (r=0.03), eps0.01 / eps0.003, by 12 months",0.4% / 9.6%,C_summary_after_therapy.csv,§3.4,new
+"32C best memory rate after therapy (median margin), r=1, at 0/1/3/6/12 months",eps0.1 / eps0.1 / eps0.03 / eps0.03 / eps0.03,C_summary_after_therapy.csv,§3.4 / Discussion,new
+"32C entry sensitization phi_entry at 0 months, eps 0.3/0.1/0.03/0.01/0.003; instant",0.405 / 0.732 / 0.910 / 0.969 / 0.991; 0.015,C_memory_duration.csv,§3.4,24D 0.97 (eps0.01)

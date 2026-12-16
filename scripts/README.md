@@ -8,11 +8,15 @@
 | `build_ledger_x23.py` → `numbers_ledger_x23.csv` | Values from Experiment 23 |
 | `build_ledger_x24.py` → `numbers_ledger_x24.csv` | Values from Experiment 24 |
 | `build_ledger_x25.py` → `numbers_ledger_x25.csv` | Values from Experiment 25, the fixed-cohort margins of Experiment 24D and the detectability counts of Experiment 23A |
+| `x32.py` | Experiment 32: the paper's equations re-implemented with numba; parts A–G and K (`X32_PARTS`), quick test with `X32_QUICK=1`; inputs: the Experiment 18S and 20 exports |
+| `build_ledger_x32.py` → `numbers_ledger_x32.csv` | Values from Experiment 32 (parts A–G and K); reads the two Experiment 32 exports directly, without `prepare_figure_data.py` |
 | `style.py` | Plotting style |
 
-Each ledger row gives the value as printed, the export and file it comes from, and how it was derived. Every builder has a `--check` mode that re-derives each value and compares it with the ledger file; `../tests/test_ledgers.py` runs all four. The `section` column records the draft section in which each value was first used; the numbering of the Results changed between drafts, so use the key, not the section, to find a value.
+Each ledger row gives the value as printed, the export and file it comes from, and how it was derived. Every builder has a `--check` mode that re-derives each value and compares it with the ledger file; `../tests/test_ledgers.py` runs the first four; run `build_ledger_x32.py --check` as shown in the main README. The `section` column records the draft section in which each value was first used; the numbering of the Results changed between drafts, so use the key, not the section, to find a value.
 
-## Redrawing the figures
+## Redrawing the figures of release 1.0.0
+
+`make_figures.py` draws the figures of the manuscript of release 1.0.0 (main Figures 1–4, SI Figures S1–S16), whose numbering differs from the JTB manuscript.
 
 From the repository root, with the package installed (`pip install -e ".[notebooks]"`):
 

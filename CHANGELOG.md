@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 — 2026-12-16
+
+Release accompanying the submission of *When would slow host sensitization limit attachment loss? A model of periodontal maintenance* (Galli, Meleti, Calciolari) to the *Journal of Theoretical Biology*. The paper is the revised and retitled version of the manuscript of release 1.0.0.
+
+- Experiment 32 (theory revision): `scripts/x32.py`, a self-contained re-implementation of the paper's equations (numpy + numba) that first reproduces archived values of Experiments 18S, 20, 23, 24 and 25, then runs parts A (recall spacing at a matched plaque profile), B (asymptotic damage threshold), C (memory duration), D (averaged map of the response state), E (24C with a matched debridement schedule), F (recall-number audit), G (condition for the recurrent pattern) and K (power-law damage laws).
+- The two Colab notebooks that ran parts F, E, A, D, B and then G, C (`notebooks/Experiment_32_*.ipynb`), outputs stripped.
+- Exports: `results/Experiment_32_Theory_Revision_EXPORT.zip` (parts A–G) and `results/Experiment_32K_EXPORT.zip` (part K).
+- `scripts/numbers_ledger_x32.csv` and its builder `scripts/build_ledger_x32.py`, which re-derives every ledger value from the two exports (`--check`).
+- README and CITATION.cff updated to the new title and journal. `periomemory` is unchanged (1.0.0); nothing in the exports of release 1.0.0 has changed.
+
 ## 1.0.0 — 2026-12-03
 
 First release, accompanying the submission of *Why do maintained periodontal sites progress? Recall cycles, host adaptation and attachment loss in a model of supportive periodontal therapy* (Galli, Meleti, Calciolari).

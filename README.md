@@ -1,10 +1,10 @@
-# Periodontal maintenance model: recall cycles, host adaptation and attachment loss
+# Periodontal maintenance model: slow host sensitization, recall cycles and attachment loss
 
 Code, notebooks and exported data for:
 
-> **Why do maintained periodontal sites progress? Recall cycles, host adaptation and attachment loss in a model of supportive periodontal therapy.** Publication draft
+> Galli C, Meleti M, Calciolari E. **When would slow host sensitization limit attachment loss? A model of periodontal maintenance.** Submitted to the *Journal of Theoretical Biology*.
 
-The repository is the archived record of the paper. It holds the model as a Python package, the notebooks that ran every experiment, their exported data, the script that draws every figure, and ledgers that trace every number in the paper to its source. It is self-contained: nothing has to be fetched from elsewhere to rerun the experiments, redraw the figures or check the numbers. The model was first described in a companion study (Galli et al., submitted); the copy of the model package here is identical to the one used there.
+The repository is the archived record of the paper. It holds the model as a Python package, the notebooks and scripts that ran every computational experiment, their exported data, and ledgers that trace every number in the paper to the export and file it comes from. Nothing has to be fetched from elsewhere to rerun the experiments or check the numbers.
 
 > **Not a clinical tool.** The model is phenomenological and uncalibrated; its variables are dimensionless and the time mapping (one recall interval T = 60 ≈ 100 days) is illustrative. It does not support choosing recall intervals or predicting patient outcomes.
 
@@ -12,26 +12,28 @@ The repository is the archived record of the paper. It holds the model as a Pyth
 
 | Folder | What it holds |
 |---|---|
-| `src/periomemory/` | Python package: the model (H, M, A, D), equilibria and folds, and the protocols (therapy, periodic plaque removal, reduced map, episodic activity) |
+| `src/periomemory/` | Python package: the model (H, M, A, D), equilibria and folds, and the protocols (therapy, periodic plaque removal, reduced map, episodic activity), used by Experiments 06B–25 |
 | `notebooks/` | The Google Colab notebooks that ran the experiments, outputs stripped, and the scripts of Experiment 22 ([index](notebooks/README.md)) |
-| `results/` | The exported data of each experiment, unchanged, with checksums ([index](results/README.md)) |
-| `scripts/` | The figure script, the data-preparation script and the numbers ledgers ([index](scripts/README.md)) |
-| `tests/` | The package reproduces values exported by the notebooks; every ledger value is re-derived from the exports |
+| `results/` | The exported data of each experiment, with checksums ([index](results/README.md)) |
+| `scripts/` | `x32.py` (Experiment 32, self-contained), the numbers ledgers and their builders, and the figure script of release 1.0.0 ([index](scripts/README.md)) |
+| `tests/` | The package reproduces values exported by the notebooks; ledger values are re-derived from the exports |
 
 ## The model
 
-A single periodontal site with host inflammatory activity *H*, subgingival community activity *M*, adaptive response state *A* and attachment loss *D*, forced by supragingival plaque *u*, which regrows between recalls and is removed at each recall:
+A single periodontal site with host inflammatory activity *H*, subgingival community activity *M*, response state *A* and attachment loss *D*, forced by supragingival plaque *u*, which regrows between recalls, *u* = *u*max(1 − e^(−kτ)) with τ the time since the last recall, and is removed at each recall:
 
 ```
 dH/dt = -H + F(M + u; θ0·e^(-A))
-dM/dt = r·(-M + G(H) + γ·D·(c + (1 - c)·H))
-dA/dt = ε·(A*(H) - A),        A*(H) = α·H - β·H²
+dM/dt = r·(-M + G(H) + γ·D)
+dA/dt = ε·(α·H - A)
 dD/dt = δ·[H - hD]+ · (1 - D)
 
 F(S; θ) = Sⁿ / (Sⁿ + θⁿ),     G(H) = H^q / (H^q + K^q)
 ```
 
-The **slowly adapting host** follows *A\** at rate ε (memory time 1/ε; ε = 0.01 ≈ 5.5 months on the illustrative scale). The **instantly adapting host** sets *A* = *A\**(*H*) at all times; it shares every equilibrium and fold with the slowly adapting host, so any difference between the two under the same plaque is an effect of the timing of adaptation. A host that does not adapt (α = 0) serves as a further reference. Reference site: n = q = 4, K = 0.9, θ0 = 0.8, r = 1, α = 1. Integration: classical RK4, step 0.1. Subgingival debridement sets *M* to 0 (or reduces it by a fraction, Experiment 25C); the alternative damage laws of Experiments 24 and 25 are implemented in those notebooks.
+The **slowly adapting host** follows α*H* at rate ε (memory time 1/ε; ε = 0.01 ≈ 5.5 months on the illustrative scale). The **instantly adapting host** sets *A* = α*H* at all times; it shares every equilibrium and fold with the slowly adapting host, so any difference between the two under the same plaque is an effect of the timing of sensitization. A host that does not adapt (α = 0) is a further reference. Reference site: n = q = 4, K = 0.9, θ0 = 0.8, r = 1, α = 1, γ = 0.8, hD = 0.8. Integration: classical RK4, step 0.1, plaque evaluated at the stage points and removed at step boundaries.
+
+The package implements a slightly more general form (A\*(H) = αH − βH², and a niche term γD(c + (1 − c)H)); the paper's equations are its default case, β = 0 and c = 1. Experiment 32 (`scripts/x32.py`) re-implements the paper's equations directly with numba, and reproduces the earlier exports before it computes anything new (`all_checks.csv`).
 
 ## Quick start
 
@@ -49,29 +51,34 @@ import periomemory as pm
 p = pm.REFERENCE
 print(pm.folds(p))                       # (H_up, u_up, H_down, u_down) under constant plaque
 
-# plaque peak tolerated under a recall interval of T = 60 (about three months), never-inflamed site
+# plaque peak tolerated under a recall interval of T = 60, never-inflamed site
 peaks = np.round(np.arange(0.30, 0.9001, 0.01), 3)
 print(pm.ratchet_threshold(p, 0.01, False, 60.0, peaks, 67))    # slowly adapting host: 0.58
 print(pm.ratchet_threshold(p, 0.1, True, 60.0, peaks, 20))      # instantly adapting host: 0.50
-
-# delayed conversion at an unchanged plaque peak: conversion, first inflamed and first damaging recall
-print(pm.ratchet(p, 0.01, False, 60.0, [0.58], 67))
 ```
+
+## Which experiments the paper uses
+
+Supporting Information Table S2 lists the experiments behind each result: 06B, 07, 10, 12, 14, 16, 18, 18S, 20, 21, 22, 23, 24, 25 and 32 (parts A–G and K). Experiments 06B–25 ran on the `periomemory` package; Experiment 32 ran with `scripts/x32.py`. The archive also keeps Experiments 09, 13 and 15 from the first release: 15 is an input of 16, and 09 and 13 are not used in this paper.
 
 ## Reproducing the paper
 
-**Simulations.** Every experiment was run in a Google Colab notebook in `notebooks/` (Python 3.13; versions in `requirements.txt` and in each export's `software_versions.txt`), except Experiment 22, which was run as two Python scripts. Each notebook writes its outputs to a folder named `…_EXPORT` and zips it; those zips are in `results/`, unchanged, with checksums in `results/SHA256SUMS.txt`. Each experiment checks itself against values exported by earlier ones (`all_checks.csv` in each export). To rerun one, open it in Colab (or Jupyter, skipping the Google Drive cell) and run all cells; several notebooks have a `FAST = True` switch for a smoke test. The full runs of Experiments 23–25 take several hours.
-
-**Figures and numbers.**
+**Simulations.** Experiments 06B–25 were run in the Google Colab notebooks in `notebooks/` (Python 3.13; versions in `requirements.txt` and in each export's `software_versions.txt`), except Experiment 22, run as two Python scripts. Experiment 32 was run in Colab with `scripts/x32.py` (numpy + numba), in two sessions (parts F, E, A, D, B; then G and C), and part K was run separately with the same script; the notebooks of both Colab sessions are in `notebooks/`. To rerun a part of Experiment 32 anywhere:
 
 ```bash
-pip install -e ".[notebooks]"
-python -I scripts/prepare_figure_data.py figure_data
-python -I scripts/make_figures.py figure_data figures                       # main Figs. 1-4, SI Figs. S1-S16
-python -I scripts/build_ledger_main.py figure_data scripts/numbers_ledger_main.csv --check
+pip install numpy pandas scipy numba
+mkdir x32_in && cp results/Experiment_18S_Patch_EXPORT.zip results/Experiment_20_Damage_and_Recolonization_EXPORT.zip x32_in/
+X32_PARTS=K X32_IN=x32_in X32_OUT=x32_out python -I scripts/x32.py      # X32_QUICK=1 for a test run of a few minutes
 ```
 
-Each figure is written as PDF, 600-dpi PNG and LZW TIFF, with the source data of every panel. The four `scripts/numbers_ledger_*.csv` files give every number quoted in the paper with the export and file it comes from; their builders re-derive them (`--check`).
+Every export holds `all_checks.csv`, which compares the run with values exported by earlier experiments.
+
+**Numbers.** Each `scripts/numbers_ledger_*.csv` gives every number quoted in the paper with the export and file it comes from; the builders re-derive them. For Experiment 32:
+
+```bash
+unzip -q results/Experiment_32_Theory_Revision_EXPORT.zip -d x32 && unzip -q results/Experiment_32K_EXPORT.zip -d x32
+python -I scripts/build_ledger_x32.py x32/Experiment_32_Theory_Revision_EXPORT x32/Experiment_32K_EXPORT scripts/numbers_ledger_x32.csv --check
+```
 
 ## Citation
 
