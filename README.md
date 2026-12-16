@@ -1,4 +1,5 @@
 # Periodontal maintenance model: slow host sensitization, recall cycles and attachment loss
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25309501.svg)](https://doi.org/10.5281/zenodo.25309501)
 
 Code, notebooks and exported data for:
 
