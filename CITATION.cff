@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software or data, please cite the paper and this repository."
 title: "Periodontal maintenance model: slow host sensitization, recall cycles and attachment loss"
 type: software
-version: 1.1.0
-date-released: 2026-12-16
+version: 1.1.1
+date-released: 2026-12-17          # update to the date of the GitHub release
 doi: 10.5281/zenodo.25309501
 license: MIT
 repository-code: "https://github.com/CarloGalliUnipr/periodontal-maintenance-model"
@@ -32,11 +32,15 @@ abstract: >-
   of recovery, and how the effect reverses after a history of inflammation. Research archive; not a clinical tool.
 preferred-citation:
   type: article
-  title: "When would slow host sensitization limit attachment loss? A model of periodontal maintenance"
+  title: "Slow sensitization could spare a healthy periodontal site but harm a healing one"
   authors:
     - family-names: Galli
       given-names: Carlo
       orcid: "https://orcid.org/0000-0001-7476-7181"
+    - family-names: Colangelo
+      given-names: Maria Teresa
+    - family-names: Rossetti
+      given-names: Sara
     - family-names: Meleti
       given-names: Marco
       orcid: "https://orcid.org/0000-0002-9111-3224"

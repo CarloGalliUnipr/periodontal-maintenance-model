@@ -3,7 +3,7 @@
 
 Code, notebooks and exported data for:
 
-> Galli C, Meleti M, Calciolari E. **When would slow host sensitization limit attachment loss? A model of periodontal maintenance.** 
+> Galli C, Colangelo MT, Rossetti S, Meleti M, Calciolari E. **Slow sensitization could spare a healthy periodontal site but harm a healing one.**
 
 The repository is the archived record of the paper. It holds the model as a Python package, the notebooks and scripts that ran every computational experiment, their exported data, and ledgers that trace every number in the paper to the export and file it comes from. Nothing has to be fetched from elsewhere to rerun the experiments or check the numbers.
 
@@ -16,7 +16,7 @@ The repository is the archived record of the paper. It holds the model as a Pyth
 | `src/periomemory/` | Python package: the model (H, M, A, D), equilibria and folds, and the protocols (therapy, periodic plaque removal, reduced map, episodic activity), used by Experiments 06B–25 |
 | `notebooks/` | The Google Colab notebooks that ran the experiments, outputs stripped, and the scripts of Experiment 22 ([index](notebooks/README.md)) |
 | `results/` | The exported data of each experiment, with checksums ([index](results/README.md)) |
-| `scripts/` | `x32.py` (Experiment 32, self-contained), the numbers ledgers and their builders, and the figure script of release 1.0.0 ([index](scripts/README.md)) |
+| `scripts/` | `x32.py` (Experiment 32, self-contained), the numbers ledgers and their builders, the figure script of the paper (`make_figures_theory.py`) and of the graphical abstract ([index](scripts/README.md)) |
 | `tests/` | The package reproduces values exported by the notebooks; ledger values are re-derived from the exports |
 
 ## The model
@@ -73,6 +73,17 @@ X32_PARTS=K X32_IN=x32_in X32_OUT=x32_out python -I scripts/x32.py      # X32_QU
 ```
 
 Every export holds `all_checks.csv`, which compares the run with values exported by earlier experiments.
+
+**Figures.** `scripts/make_figures_theory.py` redraws main Figures 1–6 and Supporting Information Figures S2–S20 from the exports (Fig. S1 is the figure inside the Experiment 10 export), and `scripts/make_graphical_abstract_JTB.py` the graphical abstract:
+
+```bash
+pip install numpy pandas scipy matplotlib
+python -I scripts/prepare_figure_data.py figure_data            # unpacks every export in results/
+python -I scripts/make_figures_theory.py figure_data figures    # all figures, or e.g. ... figures F5 S16
+python -I scripts/make_graphical_abstract_JTB.py figure_data graphical_abstract.tiff
+```
+
+Each figure is written as PDF and 400-dpi PNG, with one source-data CSV per panel group in `figures/source_data/`. Figures 1B–C are recomputed from the model equations with the integration step of Experiment 32; every other panel reads an export. The run takes under a minute.
 
 **Numbers.** Each `scripts/numbers_ledger_*.csv` gives every number quoted in the paper with the export and file it comes from; the builders re-derive them. For Experiment 32:
 

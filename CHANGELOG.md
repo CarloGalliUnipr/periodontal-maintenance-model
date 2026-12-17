@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 — 2026-12-17
+
+- `scripts/make_figures_theory.py` and `scripts/style_theory.py`: the script that draws main Figures 1–6 and Supporting Information Figures S2–S20 of the manuscript from the exports, with source data per panel. Run on the archived exports it reproduces the submitted figures (identical images for 21 of 25 figures; in the other four, under 0.11% of pixels differ, from anti-aliasing and the regenerated Experiment 32K export).
+- `scripts/make_graphical_abstract_JTB.py`: the graphical abstract (schematic curves; the three percentages are computed from Experiments 32C and 25A).
+- `scripts/prepare_figure_data.py` also unpacks the two Experiment 32 exports (`e32`, `e32K`).
+- Manuscript retitled "Slow sensitization could spare a healthy periodontal site but harm a healing one", with five authors (Galli, Colangelo, Rossetti, Meleti, Calciolari): README and CITATION.cff updated. No model code, notebook or export changed.
+
 ## 1.1.0 — 2026-12-16
 
 Release accompanying the submission of *When would slow host sensitization limit attachment loss? A model of periodontal maintenance* (Galli, Meleti, Calciolari) to the *Journal of Theoretical Biology*. The paper is the revised and retitled version of the manuscript of release 1.0.0.

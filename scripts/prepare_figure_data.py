@@ -2,8 +2,8 @@
 
 Usage: python -I prepare_figure_data.py [data folder]      (default: ./figure_data)
 
-Creates <data folder>/e06b, e07, e09, e10, e12, e13, e14, e16, e18, e18s, e20, e21, e22, e23, e24, e25, each holding the
-contents of one export, as expected by make_figures.py and the build_ledger_*.py scripts.
+Creates <data folder>/e06b, e07, e09, e10, e12, e13, e14, e16, e18, e18s, e20, e21, e22, e23, e24, e25, e32, e32K, each holding the
+contents of one export, as expected by make_figures.py, make_figures_theory.py and the build_ledger_*.py scripts.
 The archives are not modified.
 """
 import os
@@ -30,6 +30,8 @@ EXPORTS = {
     "e23": "Experiment_23_Debridement_on_Detection_EXPORT.zip",
     "e24": "Experiment_24_Damage_Law_and_Sensitized_Start_EXPORT.zip",
     "e25": "Experiment_25_Reviewer_Checks_EXPORT.zip",
+    "e32": "Experiment_32_Theory_Revision_EXPORT.zip",
+    "e32K": "Experiment_32K_EXPORT.zip",
 }
 
 
