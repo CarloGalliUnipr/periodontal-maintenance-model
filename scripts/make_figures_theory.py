@@ -7,7 +7,7 @@ Every panel reads an archived experiment export, except Fig. 1B-C, which are rec
 
 Usage: python make_figures_theory.py DATA_DIR OUT_DIR [F1 F2 ... S20]
 DATA_DIR holds the unzipped exports, one folder each, matched by name: e06b, e07, e12, e16, e18, e18s, e20, e21, e23, e24,
-e25, e32 (Experiment 32, parts A-G) and e32K (part K). OUT_DIR receives one PDF and one PNG per figure and, in
+e25, e32 (Experiment 32, parts A-G), e32K (part K) and e33 (Experiment 33, review checks). OUT_DIR receives one PDF and one PNG per figure and, in
 OUT_DIR/source_data, one CSV per panel group.
 
 Old -> new figure map: see FIGURE_MAP at the end of this file.
@@ -181,9 +181,9 @@ def p_equilibria(ax):
 def fig_F1():
     fig = plt.figure(figsize=(W2 - 0.3, 2.6))
     gs = fig.add_gridspec(1, 3, width_ratios=[1.3, 1, 1], wspace=0.45, left=0.03, right=0.97, top=0.80, bottom=0.17)
-    ax = fig.add_subplot(gs[0]); p_schematic(ax); panel(ax, "A", "One periodontal site", dx=-0.02)
-    ax = fig.add_subplot(gs[1]); TB = p_cycles(ax); panel(ax, "B", "Same equilibria, different fate")
-    ax = fig.add_subplot(gs[2]); EQ = p_equilibria(ax); panel(ax, "C", "Inflammation with and without plaque")
+    ax = fig.add_subplot(gs[0]); p_schematic(ax); panel(ax, "A", "Model of one periodontal site", dx=-0.02)
+    ax = fig.add_subplot(gs[1]); TB = p_cycles(ax); panel(ax, "B", "Same plaque: instant host tips, slow does not")
+    ax = fig.add_subplot(gs[2]); EQ = p_equilibria(ax); panel(ax, "C", "Constant plaque: two stable states")
     return fig, "Fig1_model", dict(B=TB, C=EQ)
 
 
@@ -244,14 +244,14 @@ def fig_F2():
     fig = plt.figure(figsize=(W2 - 0.15, 5.0))
     gs = fig.add_gridspec(2, 1, hspace=0.55, left=0.08, right=0.99, top=0.95, bottom=0.08)
     top = gs[0].subgridspec(1, 2, wspace=0.32); bot = gs[1].subgridspec(1, 2, wspace=0.06)
-    ax = fig.add_subplot(top[0]); A = p_branch(ax); panel(ax, "A", "Tolerance ends at a saddle-node of the recall map")
-    ax = fig.add_subplot(top[1]); B = p_tolerated_kT(ax); panel(ax, "B", "Shorter recall raises the tolerated peak")
+    ax = fig.add_subplot(top[0]); A = p_branch(ax); panel(ax, "A", "Tolerance ends at a fold, beyond the instant host's")
+    ax = fig.add_subplot(top[1]); B = p_tolerated_kT(ax); panel(ax, "B", "Shorter recall raises the tolerated plaque peak")
     axc = fig.add_subplot(bot[0]); C = p_thr_interval(axc, "fixed")
     axd = fig.add_subplot(bot[1], sharey=axc); Dd = p_thr_interval(axd, "matched")
     axc.set_ylabel("tolerated peak, no attachment\nloss / u↑ (median, IQR)")
     plt.setp(axd.get_yticklabels(), visible=False)
-    panel(axc, "C", "Fixed regrowth rate: thresholds fall with T", dx=-0.2)
-    panel(axd, "D", "Matched plaque profile (kT = 3): slow host flat", dx=-0.04)
+    panel(axc, "C", "Fixed regrowth rate: longer T lowers both thresholds", dx=-0.2)
+    panel(axd, "D", "Matched plaque (kT = 3): longer T costs mainly instant", dx=-0.04)
     axc.legend(handles=[Line2D([], [], color=BLUE, marker="o", label="slow (ε = 0.01)"),
                         Line2D([], [], color=ORANGE, marker="s", label="instant")], loc="upper right")
     axc.set_ylim(0.95, 1.75)
@@ -268,7 +268,7 @@ def fig_F3():
         ax.loglog(g.distance, g.conversion_cycle, EPS_MK[e], ms=3.5, color=EPS_COL[e], mfc="white", mew=0.9)
         ax.loglog(g.distance, g.ghost_passage, "-", lw=1.0, color=EPS_COL[e])
     ax.set_xlabel("distance above the saddle-node, x"); ax.set_ylabel("recalls to persistent inflammation, N")
-    panel(ax, "A", "Latency is the ghost passage, no fit")
+    panel(ax, "A", "Saddle-node theory predicts the latency, no fitting")
     ax = axs[1]
     for e, g in B1.groupby("eps"):
         g = g.sort_values("distance")
@@ -278,7 +278,7 @@ def fig_F3():
     ax.legend(handles=[Line2D([], [], color=EPS_COL[e], marker=EPS_MK[e], mfc="white", label=f"ε = {e:g}") for e in sorted(B1.eps.unique())]
               + [Line2D([], [], color=INK, ls="--", label="slow-memory limit")], loc="upper right")
     ax.set_xlabel("distance above the saddle-node, x"); ax.set_ylabel("latency in memory times, εT·N")
-    panel(ax, "B", "One curve in slow time")
+    panel(ax, "B", "In memory times, latencies collapse onto one curve")
     ax = axs[2]
     g = R[R.host.str.startswith("slow") & np.isclose(R.peak, 0.575)].sort_values("cycle")
     rec = g.cycle + 1
@@ -291,7 +291,7 @@ def fig_F3():
     ax.set_xlim(0, 60); ax.set_ylim(0, 1.05)
     ax.set_xlabel("recall (reference set, peak 0.575, ε = 0.01)"); ax.set_ylabel("H")
     ax.legend(loc="center right", bbox_to_anchor=(1.0, 0.4), title="per interval", title_fontsize=7)
-    panel(ax, "C", "Years of stability, then conversion")
+    panel(ax, "C", "Bleeding, then attachment loss, then persistence")
     ax = axs[3]
     for e, gg in B1.groupby("eps"):
         gg = gg.sort_values("distance")
@@ -299,7 +299,7 @@ def fig_F3():
                     color=EPS_COL[e], mfc="white", mew=0.9, label=f"ε = {e:g}")
     ax.set_ylim(0, 0.6)
     ax.set_xlabel("distance above the saddle-node, x"); ax.set_ylabel("first inflamed recall / N")
-    panel(ax, "D", "Bleeding at recall comes early")
+    panel(ax, "D", "Bleeding at recall always precedes persistence")
     fig.tight_layout(h_pad=1.6, w_pad=1.6)
     return fig, "Fig3_latency", dict(ABD=B1, C=g)
 
@@ -401,10 +401,10 @@ def p_damage_law(ax):
 def fig_F4():
     fig, axs = plt.subplots(2, 2, figsize=(W2 - 0.1, 5.6), gridspec_kw=dict(hspace=0.62, wspace=0.42))
     axs = axs.ravel()
-    A = p_two_endpoints(axs[0]); panel(axs[0], "A", "Never inflamed: protection by attachment", dx=-0.2)
-    B = p_margin_memory(axs[1]); panel(axs[1], "B", "Margin saturates past half an interval", dy=1.17)
-    C = p_memory_interval_map(axs[2], fig); panel(axs[2], "C", "Margin by memory time and recall interval")
-    D = p_damage_law(axs[3]); panel(axs[3], "D", "Damage law sets the size, not the sign")
+    A = p_two_endpoints(axs[0]); panel(axs[0], "A", "Never inflamed: attachment margin > 1 in every set", dx=-0.2)
+    B = p_margin_memory(axs[1]); panel(axs[1], "B", "Protection grows with memory time, then plateaus", dy=1.17)
+    C = p_memory_interval_map(axs[2], fig); panel(axs[2], "C", "Margin > 1 at every memory time and interval")
+    D = p_damage_law(axs[3]); panel(axs[3], "D", "Damage law sets the size of protection, not its sign")
     fig.subplots_adjust(left=0.09, right=0.98, top=0.90, bottom=0.08)
     return fig, "Fig4_when_slow_adaptation_protects", dict(A=A, B=B, C=C, D=D)
 
@@ -422,14 +422,18 @@ def p_theta_map(ax, set_id=0):
         y = np.interp(x, g.A, a * g.Theta)
         ax.plot(x, y, "o", ms=5, color=BLUE, mfc=BLUE if filled else "white", mew=1.1, zorder=5)
     ax.axvline(c.A_d, color=RED, lw=0.9); ax.axvline(c.A_s, color=INK2, lw=0.8, ls=":")
+    W = rd("e33", "A_full_model_windows.csv"); w = W[(W.eps == 0.001) & (W.set_id == set_id)].iloc[0]
+    A_esc = w.phi_esc * w.A_dis
+    ax.axvline(A_esc, color=VIOLET, lw=0.9, ls="--")
     ax.text(c.A_d - 0.015, 0.55, "A_d: cycle\ndamages", color=RED, fontsize=7, va="center", ha="right")
-    ax.text(c.A_s + 0.015, 0.35, "A_s: basin\nboundary", color=INK2, fontsize=7, va="center", ha="left")
+    ax.text(c.A_s + 0.015, 0.35, "A_s: basin\nboundary\n(D fixed)", color=INK2, fontsize=7, va="center", ha="left")
+    ax.text(A_esc + 0.012, 0.13, "full model\ntips (ε = 0.001)", color=VIOLET, fontsize=7, va="center", ha="left")
     ax.text(c.A_low + 0.03, 0.012, "low cycle", fontsize=7, color=BLUE, va="bottom")
     ax.text(c.A_dis, np.interp(c.A_dis, g.A, a * g.Theta) - 0.1, "disease", fontsize=7, color=BLUE, ha="center", va="top")
     ax.set_xlim(0, 1.1); ax.set_ylim(0, 1.08)
     ax.set_xlabel("response state at recall, A_k"); ax.set_ylabel("αΘ(A): sensitization the cycle drives")
     ax.text(0.02, 0.98, "A_{k+1} = λA_k + (1 − λ)αΘ(A_k)", transform=ax.transAxes, ha="left", va="top", fontsize=7, color=INK2)
-    return g.assign(alpha=a)
+    return g.assign(alpha=a, A_d=c.A_d, A_s=c.A_s, A_esc_full_eps0001=A_esc)
 
 
 def p_phi_pred(ax):
@@ -490,10 +494,10 @@ def p_relapse(ax):
 def fig_F5():
     fig, axs = plt.subplots(2, 2, figsize=(W2, 5.8), gridspec_kw=dict(hspace=0.62, wspace=0.42))
     axs = axs.ravel()
-    A = p_theta_map(axs[0]); panel(axs[0], "A", "Two boundaries of the averaged map")
-    B = p_phi_pred(axs[1]); panel(axs[1], "B", "The map predicts the crossover as ε → 0", dx=-0.25)
-    Cc = p_history_months(axs[2]); panel(axs[2], "C", "After therapy the cost grows with memory time")
-    Dd = p_relapse(axs[3]); panel(axs[3], "D", "Long memory relapses during plaque control", dy=1.17)
+    A = p_theta_map(axs[0]); panel(axs[0], "A", "Damage begins inside the basin of recovery (D fixed)")
+    B = p_phi_pred(axs[1]); panel(axs[1], "B", "Map predicts the crossover as εT → 0", dx=-0.25)
+    Cc = p_history_months(axs[2]); panel(axs[2], "C", "After therapy, long memory harms for months")
+    Dd = p_relapse(axs[3]); panel(axs[3], "D", "Longer memory, more sites fail to resolve or relapse", dy=1.17)
     fig.subplots_adjust(left=0.09, right=0.98, top=0.92, bottom=0.08)
     return fig, "Fig5_inflammatory_history", dict(A=A, B=B, C=Cc, D=Dd)
 
@@ -577,12 +581,12 @@ def fig_F6():
                                Patch(color=GREY, alpha=0.35, label="plaque")], loc="center right", bbox_to_anchor=(1.0, 0.68))
         else:
             ax.set_yticklabels([])
-    ax = fig.add_subplot(mid[0, 0]); B = p_recurrent_condition(ax); panel(ax, "B", "The recurrent pattern needs fast microbial return", dx=-0.17)
-    ax = fig.add_subplot(mid[0, 1]); E = p_matched_schedule(ax); panel(ax, "C", "Same debridement schedule in both hosts", dx=-0.17)
-    axc = fig.add_subplot(bot[0, 0]); C1 = p_retreated(axc, 1.0); panel(axc, "D", "35 recurrent sets re-instrumented, r = 1", dx=-0.12)
+    ax = fig.add_subplot(mid[0, 0]); B = p_recurrent_condition(ax); panel(ax, "B", "Slow host recurs only when microbial return is fast", dx=-0.17)
+    ax = fig.add_subplot(mid[0, 1]); E = p_matched_schedule(ax); panel(ax, "C", "Same debridement: slow loses more if return is fast", dx=-0.17)
+    axc = fig.add_subplot(bot[0, 0]); C1 = p_retreated(axc, 1.0); panel(axc, "D", "Re-instrumented, r = 1: slow overtakes instant", dx=-0.12)
     axc.legend(handles=[Line2D([], [], color=BLUE, lw=1.8, label="slow, median"), Line2D([], [], color=ORANGE, lw=1.8, label="instant, median")],
                loc="upper left")
-    axd = fig.add_subplot(bot[0, 1], sharey=axc); C3 = p_retreated(axd, 0.03); panel(axd, "E", "Re-instrumented, r = 0.03", dx=-0.04)
+    axd = fig.add_subplot(bot[0, 1], sharey=axc); C3 = p_retreated(axd, 0.03); panel(axd, "E", "Re-instrumented, r = 0.03: slow mostly spared", dx=-0.04)
     axd.set_ylabel(""); plt.setp(axd.get_yticklabels(), visible=False)
     return fig, "Fig6_recurrent_bleeding", dict(A_traces=TR, A_cases=CS, B=B, C=E, DE=pd.concat([C1, C3]))
 
@@ -600,13 +604,13 @@ def fig_S2():
     ax.bar(x + 0.18, V.max_abs_Hmin_diff, 0.36, color=TEAL, hatch="///", edgecolor="white", lw=0, label="minimum H")
     ax.set_yscale("log"); ax.set_xticks(x); ax.set_xticklabels([f"{r.peak:g}\n{r.T:g}\n{r.eps:g}" for r in V.itertuples()])
     ax.set_xlabel("run: plaque peak, T, ε"); ax.set_ylim(top=1e-3)
-    ax.set_ylabel("max |RK4 − LSODA|"); ax.legend(loc="upper left", ncol=2); panel(ax, "A", "Integrator", dx=-0.27)
+    ax.set_ylabel("max |RK4 − LSODA|"); ax.legend(loc="upper left", ncol=2); panel(ax, "A", "RK4 matches LSODA within 10⁻⁴", dx=-0.27)
     ax = axs[1]; m = A1[A1.method == "fold"].copy(); m["eT"] = m.eps * m["T"]
     ax.loglog(m.eT, (m.multiplier_at_fold - 1).abs().clip(lower=1e-6), "o", ms=3.5, color=BLUE)
     ax.axhline(0.01, color=RED, lw=0.6, ls=":"); ax.set_xlabel("εT"); ax.set_ylabel("|multiplier − 1| at the fold")
     panel(ax, "B", "Folds are saddle-nodes", dx=-0.25)
     ax = axs[2]; ax.hist(S1.rm_fold_error_eps0001 * 100, bins=30, color=BLUE, alpha=0.85)
-    ax.set_xlabel("reduced map / exact fold − 1 (%)"); ax.set_ylabel("parameter sets"); panel(ax, "C", "Reduced map, 240 sets")
+    ax.set_xlabel("reduced map / exact fold − 1 (%)"); ax.set_ylabel("parameter sets"); panel(ax, "C", "Reduced map: error < 0.025%")
     fig.tight_layout(w_pad=1.5)
     return fig, "FigS2_verification", dict(A=V, B=m, C=S1)
 
@@ -622,9 +626,9 @@ def fig_S3():
         axs[1].plot(g.instant_over_static, g.margin_eps0001, mk, ms=3, color=col, mfc="none" if mk != "x" else col, mew=0.8)
     for ax in axs[:2]:
         ax.axhline(1, color=INK2, lw=0.6); ax.set_ylabel("tolerated peak, ε = 0.001 / instant")
-    axs[0].set_xlabel("u↓ / u↑"); axs[0].legend(loc="lower left", title="past the fold", title_fontsize=7); panel(axs[0], "A", "240 sampled sets")
+    axs[0].set_xlabel("u↓ / u↑"); axs[0].legend(loc="lower left", title="past the fold", title_fontsize=7); panel(axs[0], "A", "Below 1 only in recurrent sets")
     axs[1].set_xscale("log"); log_ticks(axs[1], [1, 1.5, 2, 2.5])
-    axs[1].set_xlabel("instant: tolerated peak / u↑"); panel(axs[1], "B", "Where removal alone protects")
+    axs[1].set_xlabel("instant: tolerated peak / u↑"); panel(axs[1], "B", "Lowest where instant does best")
     ax = axs[2]; off = np.where(np.isclose(D.th0, 0.7), 0.035, 0.0)
     sc = ax.scatter(D.fold_ratio, D.a + off, c=D.margin, cmap="RdBu", vmin=0.6, vmax=1.4, s=12, marker="s", lw=0)
     for s_, mk in (("recurrent", "o"), ("no fold (low branch entrapped)", "D")):
@@ -632,7 +636,7 @@ def fig_S3():
         ax.scatter(g.fold_ratio, g.a + o, s=26, facecolors="none", edgecolors=INK, lw=0.6, marker=mk, label="recurrent" if s_ == "recurrent" else "no fold")
     ax.axvline(0.326, color=INK, lw=0.7, ls=":")
     cb = fig.colorbar(sc, ax=ax, fraction=0.06, pad=0.03, ticks=[0.6, 1.0, 1.4]); cb.set_label("ε = 0.01 / instant"); cb.outline.set_visible(False)
-    ax.set_xlabel("u↓ / u↑"); ax.set_ylabel("α (θ₀ = 0.7 offset +0.035)"); ax.legend(loc="lower left"); panel(ax, "C", "Grid: sign splits at 0.33")
+    ax.set_xlabel("u↓ / u↑"); ax.set_ylabel("α (θ₀ = 0.7 offset +0.035)"); ax.legend(loc="lower left"); panel(ax, "C", "Grid: < 1 above u↓/u↑ = 0.33")
     fig.tight_layout(w_pad=1.2)
     return fig, "FigS3_entrapment_margin", dict(AB=C, C=D)
 
@@ -648,7 +652,7 @@ def fig_S4():
     ax.plot(A.entrapment_margin, A.damage_margin, "^", ms=3, color=VIOLET, label=f"u↓/u↑ ≥ 0.43 ({len(A)})")
     ax.axhline(1, color=INK2, lw=0.6); ax.axvline(1, color=INK2, lw=0.6)
     ax.set_xlabel("margin by persistent inflammation"); ax.set_ylabel("margin by attachment loss"); ax.legend(loc="lower right")
-    panel(ax, "A", "Plaque-dependent sets")
+    panel(ax, "A", "Excluded sets are protected too")
     ax = axs[1]
     M = M.assign(margin_capped=np.minimum(M.damage_mem, M.p_fold.where(M.kind == "fold", np.inf)) / M.damage_instant)
     mt = M.pivot_table(index="eps", columns="T", values="margin_capped", aggfunc="min")
@@ -660,13 +664,13 @@ def fig_S4():
             ax.text(j_, i_, f"{mt.values[i_, j_]:.2f}", ha="center", va="center", fontsize=7, color="white" if mt.values[i_, j_] > 1.14 else INK)
     for s_ in ax.spines.values():
         s_.set_visible(False)
-    ax.tick_params(length=0); ax.set_xlabel("recall interval T"); ax.set_ylabel("memory rate ε"); panel(ax, "B", "Smallest margin (12 sets)")
+    ax.tick_params(length=0); ax.set_xlabel("recall interval T"); ax.set_ylabel("memory rate ε"); panel(ax, "B", "Smallest margin stays above 1")
     ax = axs[2]; Ts = sorted(M["T"].unique()); Tcol = dict(zip(Ts, ["#9ab7dd", "#6f97cf", "#3f75bd", "#2a5ea3", "#173f79", "#0a2650"][:len(Ts)]))
     for Tn, g in M[M.kind == "fold"].groupby("T"):
         gg = g.groupby("eps").damage_over_fold.median()
         ax.semilogx(gg.index, gg.values, "o-", ms=3, lw=1.0, color=Tcol[Tn], label=f"T = {Tn:g}")
     ax.axhline(1, color=INK2, lw=0.6); ax.set_xlabel("memory rate ε"); ax.set_ylabel("damage threshold / fold (median)")
-    ax.set_ylim(0.95, None); ax.legend(ncol=2, loc="lower left"); panel(ax, "C", "Damage onset against the fold")
+    ax.set_ylim(0.95, None); ax.legend(ncol=2, loc="lower left"); panel(ax, "C", "Damage onset within 7% of fold")
     ax = axs[3]
     conds = [(0.5, 0.001), (0.6, 0.001), (0.7, 0.001), (0.8, 0.001), (0.9, 0.001), (0.8, 0.0001), (0.8, 0.0003), (0.8, 0.003)]
     bp = ax.boxplot([C[np.isclose(C.hD, h) & np.isclose(C.delta, d)].damage_margin.values for h, d in conds], widths=0.55,
@@ -675,19 +679,19 @@ def fig_S4():
         b.set(facecolor="#dbe8f8", edgecolor=BLUE)
     ax.set_xticks(range(1, len(conds) + 1))
     ax.set_xticklabels([f"h_D {h:g}" for h, d in conds[:5]] + [f"δ {d:g}" for h, d in conds[5:]], rotation=45, ha="right")
-    ax.axhline(1, color=INK2, lw=0.6); ax.set_ylabel("margin by attachment loss"); panel(ax, "D", "Damage threshold and rate")
+    ax.axhline(1, color=INK2, lw=0.6); ax.set_ylabel("margin by attachment loss"); panel(ax, "D", "Margin > 1 for every h_D and δ")
     ax = axs[4]; g = D[D.source == "18D"]
     sc = ax.scatter(g.margin_eps001, g.entrapment_margin_r003, c=g.fold_ratio.clip(lower=0), cmap="viridis", vmin=0, vmax=0.9, s=10)
     cb = fig.colorbar(sc, ax=ax, fraction=0.05, pad=0.02); cb.set_label("u↓/u↑"); cb.outline.set_visible(False)
     ax.plot([0.45, 1.25], [0.45, 1.25], color=MUTED, lw=0.6, ls=":"); ax.axhline(1, color=INK2, lw=0.6); ax.axvline(1, color=INK2, lw=0.6)
-    ax.set_xlabel("margin, persistent infl., r = 1"); ax.set_ylabel("same, r = 0.03"); panel(ax, "E", "Grid at slow return")
+    ax.set_xlabel("margin, persistent infl., r = 1"); ax.set_ylabel("same, r = 0.03"); panel(ax, "E", "Slow return: < 1 only at high u↓/u↑")
     ax = axs[5]
     for src, mk, col, lab in (("18C", "o", BLUE, "sample"), ("18D", "s", VIOLET, "grid")):
         g = D[D.source == src]
         ax.plot(g.entrapment_margin_r003, g.damage_margin_r003, mk, ms=3, color=col, mfc="none", mew=0.8, label=f"{lab} ({len(g)})")
     ax.axhline(1, color=INK2, lw=0.6); ax.axvline(1, color=INK2, lw=0.6)
     ax.set_xlabel("margin, persistent infl., r = 0.03"); ax.set_ylabel("margin, attachment loss, r = 0.03"); ax.legend(loc="lower right")
-    panel(ax, "F", "Slow return")
+    panel(ax, "F", "Slow return: margin > 1")
     fig.tight_layout(h_pad=1.2, w_pad=1.0)
     return fig, "FigS4_scope", dict(A=A, BC=M, D=C, EF=D)
 
@@ -712,7 +716,7 @@ def fig_S5():
     ax.plot(g.target_over_u_up, g.days_to_H_below_05, "-^", ms=3.5, lw=1.1, color=ORANGE, label="instant")
     ax.axhline(7, color=MUTED, lw=0.6, ls=":")
     ax.set_xlabel("plaque at day 21 (× u↑)"); ax.set_ylabel("days to stop bleeding after hygiene")
-    ax.legend(loc="upper left"); ax.set_ylim(-0.5, 19); panel(ax, "B", "Gingivitis resolves")
+    ax.legend(loc="upper left"); ax.set_ylim(-0.5, 19); panel(ax, "B", "Experimental gingivitis resolves")
     ax = axs[2]
     g1 = LOE[(LOE.residual_over_u_up == 0) & np.isclose(LOE.A0, 0) & np.isclose(LOE.target_over_u_up, LOE.target_over_u_up.max())]
     for host, col, mk in (("instant", ORANGE, "^"), ("eps=0.01", BLUE, "o"), ("eps=0.003", EPS_COL[0.003], "s")):
@@ -721,7 +725,7 @@ def fig_S5():
     ax.axhline(7, color=MUTED, lw=0.6, ls=":")
     rr = np.sort(g1.r.unique()); log_ticks(ax, list(rr))
     ax.set_xlabel("rate of microbial return r"); ax.set_ylabel("days to stop bleeding after hygiene"); ax.set_ylim(-0.5, 19)
-    ax.legend(loc="upper left"); panel(ax, "C", f"Naive site, {LOE.target_over_u_up.max():g} u↑ at day 21")
+    ax.legend(loc="upper left"); panel(ax, "C", "Slow host stops bleeding sooner")
     fig.tight_layout(w_pad=1.2)
     return fig, "FigS5_recolonization_and_gingivitis", dict(A=C1, BC=LOE)
 
@@ -755,14 +759,14 @@ def fig_S7():
     ax.axhline(1, color=MUTED, lw=0.6, ls=":"); ax.set_xscale("log"); log_ticks(ax, [0.5, 1, 2, 4, 8])
     ax.set_ylim(0.97, 1.98)
     ax.set_xlabel("recall interval kT"); ax.set_ylabel("tolerated peak / u↑"); ax.legend(ncol=2, loc="upper right", columnspacing=0.6)
-    panel(ax, "A", "All memory rates")
+    panel(ax, "A", "Every memory rate tolerates\nmore than the instant host")
     ax = axs[1]
     ax.plot(S1.fold_eps0001, S1.reduced_map_fold, "o", ms=3, color=BLUE, mfc="none", mew=0.8, label="loss of the low orbit")
     rec = S1.eps0001 / S1.fold_eps0001 > 1.001
     ax.plot(S1.eps0001[rec], S1.reduced_map[rec], "x", ms=3.5, color=VIOLET, label="entrapment, where it differs")
     ax.plot([0.39, 1.08], [0.39, 1.08], color=MUTED, lw=0.6, ls=":"); ax.set_xlim(0.39, 1.08); ax.set_ylim(0.39, 1.08)
     ax.set_xlabel("exact threshold (ε = 0.001)"); ax.set_ylabel("reduced-map threshold (ε → 0)"); ax.legend(loc="lower right")
-    panel(ax, "B", "Reduced map, 240 sets")
+    panel(ax, "B", "Reduced map matches the\nexact threshold (240 sets)")
     ax = axs[2]; Ts = [10, 15, 20, 30, 40, 60]
     Tcol = dict(zip(Ts, ["#9ab7dd", "#6f97cf", "#3f75bd", "#2a5ea3", "#173f79", "#0a2650"]))
     g4 = S4[np.isfinite(S4.eps) & (S4.eps > 0)]
@@ -772,7 +776,7 @@ def fig_S7():
         if Tn < 60:
             ax.plot(o.eps_best, (o.over_instant_best - 1) * 100, "*", ms=8, color=Tcol[int(Tn)], mec="white", mew=0.4)
     ax.axhline(0, color=ORANGE, lw=1.0); ax.set_xscale("log"); ax.set_xlabel("memory rate ε"); ax.set_ylabel("tolerated peak above instant (%)")
-    ax.set_ylim(-1, 27); ax.legend(ncol=3, loc="upper left", columnspacing=0.6); panel(ax, "C", "Best memory by entrapment")
+    ax.set_ylim(-1, 27); ax.legend(ncol=3, loc="upper left", columnspacing=0.6); panel(ax, "C", "Best memory rate for entrapment\ndepends on the interval")
     fig.tight_layout(w_pad=1.2)
     return fig, "FigS7_recall_map_details", dict(A=pd.concat(src), B=S1, C=g4, C_best=S4o)
 
@@ -785,13 +789,13 @@ def fig_S8():
     for e, g in B2[(B2.kind == "local") & (B2.distance <= 2e-2)].groupby("eps"):
         g = g.sort_values("distance"); ax.semilogx(g.distance, g.exponent, "-" + EPS_MK[e], ms=3, lw=0.9, color=EPS_COL[e], mfc="white", label=f"ε = {e:g}")
     ax.axhline(0.5, color=INK, lw=0.7, ls=":"); ax.set_xlabel("distance above the saddle-node, x"); ax.set_ylabel("local exponent of N in x")
-    ax.legend(loc="lower left"); panel(ax, "A", "Exponent tends to 1/2")
+    ax.legend(loc="lower left"); panel(ax, "A", "Local exponent tends to 1/2\nat the saddle-node")
     ax = axs[1]
     for e, g in B1.groupby("eps"):
         g = g.sort_values("distance")
         ax.semilogx(g.distance, (g.conversion_cycle - g.first_damaging_recall) * e * 60, "-" + EPS_MK[e], ms=3, lw=0.9, color=EPS_COL[e], mfc="white")
     ax.set_ylim(0, 35); ax.set_xlabel("distance above the saddle-node, x"); ax.set_ylabel("lead of first damaging recall\n(memory times)")
-    panel(ax, "B", "Damage warns late")
+    panel(ax, "B", "First attachment loss leads\npersistence by 3.5–32 memory times")
     fig.tight_layout(w_pad=1.5)
     return fig, "FigS8_latency_details", dict(A=B2, B=B1)
 
@@ -808,7 +812,7 @@ def fig_S9():
             for sid, gs in g.groupby("set_id"):
                 ax.plot(gs["T"], gs.thr, "-", color=col, lw=0.5, alpha=0.5)
             m = g.groupby("T").thr.median(); ax.plot(m.index, m.values, "-o", color=col, lw=1.8, ms=3.5)
-        ax.set_ylabel("damage threshold / u↑"); panel(ax, "AB"[k], f"Matched profile kT = {kT:g}: per set")
+        ax.set_ylabel("damage threshold / u↑"); panel(ax, "AB"[k], f"kT = {kT:g}: longer T erodes mainly the instant host")
         ax.axhline(1, color=MUTED, lw=0.6, ls=":")
     axs[0].legend(handles=[Line2D([], [], color=BLUE, lw=1.8, marker="o", label="slow (ε = 0.01), median"),
                            Line2D([], [], color=ORANGE, lw=1.8, marker="o", label="instant, median")], loc="upper right")
@@ -819,7 +823,7 @@ def fig_S9():
             ax.plot(m.index, m.values, ls + mk, color=col, ms=3.5, mfc="white" if ls == "--" else col)
     ax.set_ylabel("entrapment threshold / u↑ (median)"); ax.set_xlabel("recall interval T")
     ax.legend(handles=[Line2D([], [], color=INK2, ls="-", label="kT = 3"), Line2D([], [], color=INK2, ls="--", label="kT = 1.5")], loc="lower left")
-    panel(ax, "C", "Persistent inflammation")
+    panel(ax, "C", "Entrapment: slow above instant at every T")
     ax = axs[3]; rows = []
     for lab, df, ls, mk in (("kT = 3", A[A.kT == 3.0], "-", "o"), ("kT = 1.5", A[A.kT == 1.5], "--", "s"),
                             ("k = 0.05 (fixed)", P[P.host.isin(["eps0.01", "instant"])], ":", "D")):
@@ -827,7 +831,7 @@ def fig_S9():
         mg = (w["eps0.01"] / w["instant"]).groupby("T").median()
         ax.plot(mg.index, mg.values, ls + mk, color=BLUE, ms=3.5, mfc="white", label=lab); rows.append(mg.rename("margin").reset_index().assign(profile=lab))
     ax.axhline(1, color=ORANGE, lw=1.0); ax.set_xlabel("recall interval T"); ax.set_ylabel("damage margin, slow / instant (median)")
-    ax.legend(loc="lower right"); panel(ax, "D", "The margin grows with T")
+    ax.legend(loc="lower right"); panel(ax, "D", "With plaque profile matched, margin grows with T")
     for ax in axs:
         ax.set_xscale("log"); log_ticks(ax, [10, 20, 30, 60, 120])
     fig.tight_layout(h_pad=1.5, w_pad=1.5)
@@ -846,11 +850,11 @@ def fig_S10():
     lo, hi = M.damage_asym.min() - 0.01, M.damage_asym.max() + 0.01
     ax.plot([lo, hi], [lo, hi], color=INK2, lw=0.6, ls="--"); ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
     ax.set_xlabel("asymptotic margin"); ax.set_ylabel("margin, 100 recalls, δ = 0.001"); ax.legend(loc="upper left")
-    panel(ax, "A", "Finite follow-up agrees")
+    panel(ax, "A", "Finite follow-up matches\nthe asymptotic margin")
     ax = axs[1]
     d = pd.DataFrame({c.replace("damage_d", "δ ").replace("_h", ", ") + " recalls": (M[c] - M.damage_asym).abs().max() for c in cols}, index=[0]).T[0]
     ax.barh(range(len(d)), d.values, color=BLUE); ax.set_yticks(range(len(d))); ax.set_yticklabels(d.index)
-    ax.set_xlabel("max |finite − asymptotic margin|"); panel(ax, "B", "Largest difference, 482 cases", dx=-0.45)
+    ax.set_xlabel("max |finite − asymptotic margin|"); panel(ax, "B", "Largest difference < 0.008\n(482 cases)", dx=-0.45)
     ax = axs[2]
     inst = P[P.host == "instant"].set_index(["T", "set_id"]).damage_asym
     S = P[P.host.str.startswith("eps")].copy(); S["margin"] = S.damage_asym.values / inst.loc[list(zip(S["T"], S.set_id))].values
@@ -860,7 +864,7 @@ def fig_S10():
         ax.semilogx(g.eps, g.margin, "-o", ms=3, lw=1.0, color=Tcol[Tn], label=f"T = {Tn:g}")
         b = g.loc[g.margin.idxmax()]; ax.plot(b.eps, b.margin, "*", ms=8, color=Tcol[Tn], mec="white", mew=0.4)
     ax.axhline(1, color=ORANGE, lw=1.0); ax.set_xlabel("memory rate ε"); ax.set_ylabel("damage margin (median, 12 sets)")
-    ax.set_ylim(0.955, None); ax.legend(ncol=2, loc="lower left", columnspacing=0.6); panel(ax, "C", "Best memory by attachment")
+    ax.set_ylim(0.955, None); ax.legend(ncol=2, loc="lower left", columnspacing=0.6); panel(ax, "C", "Longer intervals favour\nslower memory")
     fig.tight_layout(w_pad=1.2)
     return fig, "FigS10_asymptotic_threshold", dict(A=M, B=d.rename("max_abs_diff").reset_index(), C=md)
 
@@ -893,19 +897,19 @@ def fig_S12():
         b.set(facecolor="white", edgecolor=EPS_COL.get(eps_of(h), ALPHA0))
     ax.set_xticks(range(1, 8)); ax.set_xticklabels(["3.3", "10", "33", "100", "333", "1000", "α = 0"])
     ax.axhline(1, color=ORANGE, lw=1.0); ax.set_xlabel("memory time 1/ε"); ax.set_ylabel("damage margin, never inflamed (r = 1)")
-    panel(ax, "A", "Per-set margins, 240 sets")
+    panel(ax, "A", "Never inflamed: margin > 1 at every memory time")
     ax = axs[1]; rows = []
     for e in (0.003, 0.01, 0.03, 0.1, 0.3):
         g = T[(T.r == 0.03) & (T.host == f"eps{e:g}") & T.ok].groupby("months").margin.median()
         ax.plot(g.index, g.values, "-" + EPS_MK[e], color=EPS_COL[e], ms=3.5, label=f"ε = {e:g}"); rows.append(g.rename("margin").reset_index().assign(eps=e))
     ax.axhline(1, color=ORANGE, lw=1.0); ax.set_xticks([0, 1, 3, 6, 12]); ax.set_xlabel("months of plaque control (illustrative)")
-    ax.set_ylabel("damage margin after therapy"); ax.legend(loc="lower right"); panel(ax, "B", "Slow microbial return (r = 0.03)")
+    ax.set_ylabel("damage margin after therapy"); ax.legend(loc="lower right"); panel(ax, "B", "Slow return: long memory recovers more slowly")
     ax = axs[2]
     for e in (0.003, 0.01, 0.03):
         g = T[(T.r == 1.0) & (T.host == f"eps{e:g}") & T.ok].groupby("months").margin.apply(lambda x: (x < 1).mean() * 100)
         ax.plot(g.index, g.values, "-" + EPS_MK[e], color=EPS_COL[e], ms=3.5, label=f"ε = {e:g}")
     ax.set_xticks([0, 1, 3, 6, 12]); ax.set_xlabel("months of plaque control (illustrative)")
-    ax.set_ylabel("resolved sites with margin < 1 (%)"); ax.legend(loc="upper right"); panel(ax, "C", "Sites where slow adaptation harms (r = 1)")
+    ax.set_ylabel("resolved sites with margin < 1 (%)"); ax.legend(loc="upper right"); panel(ax, "C", "Harmed sites decline with plaque control (r = 1)")
     ax = axs[3]
     g = T[(T.months == 0) & (T.r == 1.0)].copy(); g["mem"] = g.host.map(lambda h: 1 / eps_of(h) if h != "instant" else 0.5)
     s = g.groupby("mem").phi_entry.median()
@@ -913,7 +917,7 @@ def fig_S12():
     ax.semilogx([0.5], [s.loc[0.5]], "s", color=ORANGE, ms=4.5); ax.text(0.6, s.loc[0.5] + 0.04, "instant", color=ORANGE, fontsize=7)
     log_ticks(ax, [0.5, 3.3, 10, 33, 100, 333], labels=["inst.", "3.3", "10", "33", "100", "333"])
     ax.set_xlabel("memory time 1/ε"); ax.set_ylabel("sensitization at entry, A/A_dis (median)"); ax.set_ylim(0, 1.05)
-    panel(ax, "D", "Entry sensitization at 0 months")
+    panel(ax, "D", "Longer memory enters maintenance more sensitized")
     fig.tight_layout(h_pad=1.5, w_pad=1.5)
     return fig, "FigS12_memory_axis_details", dict(A=nv, B=pd.concat(rows), CD=T)
 
@@ -936,7 +940,7 @@ def fig_S13():
     ax.axhline(0, color=INK2, lw=0.6); ax.set_xticks(np.arange(len(LAWS)) * 3 + 0.5); ax.set_xticklabels(LAWLAB)
     ax.set_ylabel("log₁₀ damage, slow / instant")
     ax.legend(handles=[Patch(facecolor="white", edgecolor=BLUE, label="0.95 × slow tolerance"), Patch(facecolor="white", edgecolor=ORANGE, hatch="///", label="1.05 × slow tolerance")], loc="lower left")
-    panel(ax, "A", "Cumulative damage (Exp. 24A)")
+    panel(ax, "A", "Below its tolerance, slow host accrues far less")
     ax = axs[1]
     ab = AL[AL.position.isin(["1.05 x fold", "1.2 x fold", "entrapment gap"])]
     for k_, (grp, col, hatch, lab) in enumerate((("recurrent", VIOLET, "", "recurrent"), ("straight to entrapment", BLUE, "///", "straight to persistent (≈ 0)"),
@@ -944,20 +948,20 @@ def fig_S13():
         fr = [ab[(ab.group == grp) & (ab.law == law)].memory_more.mean() for law in LAWS]
         ax.bar(np.arange(len(LAWS)) + 0.27 * (k_ - 1), fr, 0.27, color=col, hatch=hatch, edgecolor="white", lw=0, label=lab)
     ax.set_xticks(range(len(LAWS))); ax.set_xticklabels(LAWLAB); ax.set_ylim(0, 1.4)
-    ax.set_ylabel("fraction of runs, slow > instant"); ax.legend(loc="upper left", ncol=1); panel(ax, "B", "Above slow tolerance (Exp. 24A)")
+    ax.set_ylabel("fraction of runs, slow > instant"); ax.legend(loc="upper left", ncol=1); panel(ax, "B", "Above its tolerance, slow host mostly loses more")
     ax = axs[2]
     bp = ax.boxplot([TL[(TL.law == law) & TL.defined].margin for law in LAWS], patch_artist=True, showfliers=True, medianprops=dict(color=INK), flierprops=dict(ms=2))
     for b in bp["boxes"]:
         b.set(facecolor="white", edgecolor=BLUE)
     ax.axhline(1, color=ORANGE, lw=1.0); ax.set_xticks(range(1, 6)); ax.set_xticklabels(LAWLAB)
-    ax.set_ylabel("damage margin (calibrated laws)"); panel(ax, "C", "Tolerance by damage law (Exp. 24A)")
+    ax.set_ylabel("damage margin (calibrated laws)"); panel(ax, "C", "No calibrated damage law gives a margin below 1")
     ax = axs[3]
     for fr, col, mk in ((0.5, "#6f97cf", "s"), (0.9, BLUE, "o"), (0.95, "#0a2650", "D")):
         g = KB[(KB.frac_fold == fr) & (KB.law > 0)].sort_values("law")
         ax.semilogy(g.law, g.median_ratio, "-" + mk, color=col, ms=3.5, label=f"{fr:g} × slow tolerance")
     ax.axhline(1, color=ORANGE, lw=1.0); ax.set_xscale("log"); log_ticks(ax, [0.5, 0.75, 1, 1.5, 2, 4])
     ax.set_xlabel("damage-law exponent p (dD/dt ∝ H^p)"); ax.set_ylabel("D at recall 100, slow / instant")
-    ax.legend(loc="lower left"); panel(ax, "D", "Power laws: slow never accrues more (Exp. 32K)", dx=-0.22)
+    ax.legend(loc="lower left"); panel(ax, "D", "Power laws: below tolerance, slow never accrues more", dx=-0.22)
     fig.tight_layout(h_pad=1.5, w_pad=1.5)
     return fig, "FigS13_damage_laws", dict(AB=AL, C=TL, D=KB)
 
@@ -973,14 +977,14 @@ def fig_S14():
     g = MG[(MG.eps == 0.01) & (MG.D0 == 0.1)].groupby("phi").margin
     ax.plot(g.median().index, g.median().values, "--", color=BLUE, label="ε = 0.01, D₀ 0.1")
     ax.axhline(1, color=ORANGE, lw=1.0); ax.set_xlabel("residual A at entry / A_dis"); ax.set_ylabel("damage margin, slow / instant")
-    ax.legend(loc="lower left"); panel(ax, "A", "Prescribed sensitization")
+    ax.legend(loc="lower left"); panel(ax, "A", "Residual sensitization at entry\ncan reverse the margin")
     ax = axs[1]; c = CX[(CX.eps == 0.01) & (CX.D0 == 0)]
     for st_, (mk, col) in {"entrapped": ("o", BLUE), "recurrent": ("x", VIOLET), "undetermined": ("s", GREY)}.items():
         g = c[c.post_fold_eps001 == st_]
         ax.plot(g.fold_ratio, g.phi_star, mk, ms=3, color=col, mfc="none" if mk != "x" else col, mew=0.8,
                 label=f"{'persistent' if st_ == 'entrapped' else st_} ({len(g)})")
     ax.set_xlabel("u↓ / u↑"); ax.set_ylabel("crossover φ* (ε = 0.01)"); ax.legend(loc="upper left")
-    panel(ax, "B", "Which sites are most vulnerable")
+    panel(ax, "B", "Low-u↓/u↑ sites are harmed by\nless residual sensitization")
     ax = axs[2]; es = [e for e in sorted(CX.eps.unique()) if (CX[(CX.eps == e) & (CX.D0 == 0)].kind == "crossover").any()]
     data = [CX[(CX.eps == e) & (CX.D0 == 0) & (CX.kind == "crossover")].months_star for e in es]
     bp = ax.boxplot(data, patch_artist=True, medianprops=dict(color=INK), flierprops=dict(ms=2))
@@ -988,7 +992,7 @@ def fig_S14():
         b.set(facecolor="white", edgecolor=ecol[e])
     ax.set_xticks(range(1, len(es) + 1)); ax.set_xticklabels([f"{1 / e / MONTH:.2g} mo" for e in es])
     ax.set_xlabel("memory time (illustrative)"); ax.set_ylabel("months for A to decay to φ*"); ax.set_yscale("log")
-    panel(ax, "C", "Window of vulnerability")
+    panel(ax, "C", "Longer memory, longer\nwindow of vulnerability")
     fig.tight_layout(w_pad=1.2)
     return fig, "FigS14_prescribed_start", dict(A=MG, BC=CX)
 
@@ -999,18 +1003,19 @@ def fig_S15():
     RT = rd("e24", "D4_reference_trajectories.csv", sub="24D_generated_history")
     fig, axs = plt.subplots(2, 3, figsize=(W2, 5.3)); axs = axs.ravel()
     ecol = {0.003: EPS_COL[0.003], 0.01: BLUE, 0.03: EPS_COL[0.03]}
-    ax = axs[0]; main = SD[(SD.r == 1.0) & (SD["T"] == 60.0) & (SD.months == 12)]
-    d0s = sorted(main.D0.unique()); x = np.arange(len(d0s)); w = 0.25
+    NM = rd("e33", "C_not_maintained.csv"); NM = NM[NM.protocol == "equilibrium"]
+    main = NM.groupby(["eps", "D0"]).maintained.agg(lambda s_: 100 * (~s_.astype(bool)).mean()).rename("pct").reset_index()
+    ax = axs[0]; d0s = sorted(main.D0.unique()); x = np.arange(len(d0s)); w = 0.25
     for k_, e in enumerate(sorted(main.eps.unique())):
         g = main[main.eps == e].set_index("D0").reindex(d0s)
-        ax.bar(x + (k_ - 1) * w, g.not_maintained_memory / g.n * 100, w, color=ecol[e], label=f"ε = {e:g}")
+        ax.bar(x + (k_ - 1) * w, g.pct, w, color=ecol[e], label=f"ε = {e:g}")
     ax.set_xticks(x); ax.set_xticklabels([f"D₀ {d:g}" for d in d0s]); ax.set_ylabel("sites not maintained (%)")
-    ax.legend(loc="upper left"); panel(ax, "A", "Not reaching maintenance")
+    ax.legend(loc="upper left"); panel(ax, "A", "Residual loss blocks maintenance")
     ax = axs[1]; g = SD[(SD.eps == 0.01) & (SD.D0 == 0) & (SD.r == 1.0) & (SD["T"] == 60.0)].sort_values("months")
     for col_, ls in (("memory_more_loss_4", "-"), ("memory_more_loss_10", "--"), ("memory_more_loss_30", "-."), ("memory_more_loss_100", ":")):
         ax.plot(g.months, g[col_] / g.n_compared, ls, marker="o", ms=3, color=BLUE, label=f"by recall {col_.split('_')[-1]}")
     ax.set_xticks([0, 1, 3, 6, 12]); ax.set_xlabel("months from therapy to entry"); ax.set_ylabel("fraction, slow > instant new loss")
-    ax.legend(loc="upper right"); panel(ax, "B", "Excess loss is early")
+    ax.legend(loc="upper right"); panel(ax, "B", "Excess loss only with early entry")
     ax = axs[2]
     base = SD[(SD.eps == 0.01) & (SD.D0 == 0) & (SD.r == 1.0) & (SD["T"] == 60.0)].sort_values("months")
     ax.plot(base.months, base.margin_median, "-o", ms=3, color=BLUE, label="r = 1, T = 60")
@@ -1018,12 +1023,12 @@ def fig_S15():
         g = SD[(SD.eps == 0.01) & (SD.D0 == 0) & (SD.r == r_) & (SD["T"] == Tr)].sort_values("months")
         ax.plot(g.months, g.margin_median, "--" + mk, ms=3, color=col, label=lab)
     ax.axhline(1, color=ORANGE, lw=1.0); ax.set_xticks([0, 1, 3, 6, 12]); ax.set_xlabel("months from therapy to entry"); ax.set_ylabel("margin, slow / instant")
-    ax.legend(loc="lower right"); panel(ax, "C", "Microbial return, interval")
+    ax.legend(loc="lower right"); panel(ax, "C", "Same recovery at other r and T")
     ax = axs[3]; g = DM[(DM.eps == 0.01) & (DM.D0_target == 0) & (DM.r == 1.0) & (DM["T"] == 60.0)]
     s = g.groupby("months")[["A_entry_rel", "A_rel_exponential"]].median()
     ax.plot(s.index, s.A_entry_rel, "-o", ms=3.5, color=BLUE, label="full model"); ax.plot(s.index, s.A_rel_exponential, "--", color=INK2, label="exponential decay")
     ax.set_xticks([0, 1, 3, 6, 12]); ax.set_xlabel("months after therapy"); ax.set_ylabel("A at entry / A in disease")
-    ax.legend(loc="upper right"); panel(ax, "D", "Decay of the response state")
+    ax.legend(loc="upper right"); panel(ax, "D", "A decays near-exponentially")
     ax = axs[4]; gg = RT[np.isclose(RT.peak, 0.53)]
     gi = gg[(gg.host == "instant") & (gg.start == "never diseased")]
     ax.plot(gi.cycle, gi.new_loss, "-", color=ORANGE, lw=1.6, label="instant (any start)")
@@ -1031,7 +1036,7 @@ def fig_S15():
         g2 = gg[(gg.host != "instant") & (gg.start == st_)]
         ax.plot(g2.cycle, g2.new_loss, ls, color=col, lw=1.1, label="slow, never inflamed" if st_ == "never diseased" else "slow, " + st_.replace(" months after therapy", " mo"))
     ax.set_xlim(0, 100); ax.set_xlabel("recall after entry (reference, peak 0.53)"); ax.set_ylabel("new attachment loss")
-    ax.legend(loc="upper left"); panel(ax, "E", "Reference set")
+    ax.legend(loc="upper left"); panel(ax, "E", "Entry at 12 mo spares slow host")
     ax = axs[5]; m = DM[(DM.r == 1) & (DM["T"] == 60) & (DM.eps == 0.01)]; rows = []
     for d0, col, mk in ((0.0, BLUE, "o"), (0.05, "#6f97cf", "s"), (0.1, "#0a2650", "^")):
         q = m[m.D0_target == d0]; okk = q.groupby("set_id").both_maintained.all(); keep = okk[okk].index
@@ -1039,36 +1044,66 @@ def fig_S15():
         ax.plot(h.index, h.values, "-" + mk, ms=3, color=col, label=f"D₀ {d0:g} ({len(keep)} sets)")
         rows.append(pd.DataFrame(dict(D0=d0, months=h.index, cohort_median=h.values, n_cohort=len(keep))))
     ax.axhline(1, color=ORANGE, lw=1.0); ax.set_xticks([0, 1, 3, 6, 12]); ax.set_xlabel("months from therapy to entry"); ax.set_ylabel("margin, slow / instant")
-    ax.legend(loc="lower right"); panel(ax, "F", "Residual loss, fixed cohorts")
+    ax.legend(loc="lower right"); panel(ax, "F", "D₀ barely shifts recovery")
     fig.tight_layout(h_pad=1.3, w_pad=0.9)
-    return fig, "FigS15_generated_history", dict(ABC=SD, D=s.reset_index(), E=gg, F=pd.concat(rows))
+    return fig, "FigS15_generated_history", dict(A=main, BC=SD, D=s.reset_index(), E=gg, F=pd.concat(rows))
 
 
 def fig_S16():
-    """Experiment 32D details: months predicted against simulated, prediction error by memory rate, the two boundaries."""
+    """Experiment 32D details (top) and Experiment 33 full-model checks of the recovery mechanism (bottom)."""
     CR = rd("e32", "D_averaged_map_criteria.csv")
-    fig, axs = plt.subplots(1, 3, figsize=(W2, 2.9))
+    W = rd("e33", "A_full_model_windows.csv"); TRJ = rd("e33", "D_reference_trajectories.csv")
+    MB = rd("e33", "B_post_treatment_mechanism.csv")
+    fig, axs = plt.subplots(2, 3, figsize=(W2, 5.6)); axs = axs.ravel()
     ax = axs[0]
     for e in (0.003, 0.01, 0.03):
         ax.plot(CR[f"months_sim_eps{e:g}"], CR[f"months_map_eps{e:g}"], EPS_MK[e], ms=3, color=EPS_COL[e], mfc="none", mew=0.8, label=f"ε = {e:g}")
     hi = np.nanmax(CR[[c for c in CR.columns if c.startswith("months_")]].values) * 1.05
     ax.plot([0, hi], [0, hi], color=INK2, lw=0.6, ls="--"); ax.set_xlim(-0.5, hi); ax.set_ylim(-0.5, hi)
     ax.set_xlabel("months of plaque control, simulation"); ax.set_ylabel("months, averaged map"); ax.legend(loc="upper left")
-    panel(ax, "A", "Time to the crossover")
+    panel(ax, "A", "Averaged map slightly overestimates\nthe time to the crossover")
     ax = axs[1]; es = [0.001, 0.003, 0.01, 0.03]
     data = [(CR[f"phi_map_eps{e:g}"] - CR[f"phi_sim_eps{e:g}"]).dropna() for e in es]
     bp = ax.boxplot(data, patch_artist=True, medianprops=dict(color=INK), flierprops=dict(ms=2))
     for b, e in zip(bp["boxes"], es):
         b.set(facecolor="white", edgecolor=EPS_COL[e])
     ax.set_xticks(range(1, 5)); ax.set_xticklabels([f"{e * 60:.2g}" for e in es]); ax.axhline(0, color=INK2, lw=0.6)
-    ax.set_xlabel("εT"); ax.set_ylabel("φ*, map − simulation"); panel(ax, "B", "Exact as εT → 0")
-    ax = axs[2]
-    ax.plot(CR.fold_ratio, CR.A_d / CR.A_dis, "o", ms=3, color=RED, mfc="none", mew=0.8, label="A_d / A_dis (damaging cycle)")
-    ax.plot(CR.fold_ratio, CR.A_s / CR.A_dis, "s", ms=3, color=INK2, mfc="none", mew=0.8, label="A_s / A_dis (basin boundary)")
-    ax.set_xlabel("u↓ / u↑"); ax.set_ylabel("boundary / A in disease"); ax.set_ylim(0, 1.05); ax.legend(loc="lower right")
-    panel(ax, "C", "A_d lies below A_s in every set")
-    fig.tight_layout(w_pad=1.2)
-    return fig, "FigS16_averaged_map_details", dict(A=CR)
+    ax.set_xlabel("εT"); ax.set_ylabel("φ*, map − simulation"); panel(ax, "B", "Map error vanishes\nas εT → 0")
+    ax = axs[2]; w1 = W[W.eps == 0.001].set_index("set_id").reindex(CR.set_id)
+    ax.plot(CR.fold_ratio, CR.A_d / CR.A_dis, "o", ms=3, color=RED, mfc="none", mew=0.8, label="A_d (D fixed)")
+    ax.plot(CR.fold_ratio, CR.A_s / CR.A_dis, "s", ms=3, color=INK2, mfc="none", mew=0.8, label="A_s (D fixed)")
+    ax.plot(CR.fold_ratio, w1.phi_esc.values, "^", ms=3, color=VIOLET, mfc="none", mew=0.8, label="full model tips (ε = 0.001)")
+    ax.set_xlabel("u↓ / u↑"); ax.set_ylabel("boundary / A in disease"); ax.set_ylim(0, 1.05); ax.legend(loc="lower left")
+    panel(ax, "C", "With damage feedback most sites tip\nbelow the fixed-D basin boundary")
+    # D, E: reference set at the instant host's comparison peak, eps = 0.001
+    cases = [((0.45, 0.001), BLUE, "-", "A₀ = 0.45, damage on"), ((0.50, 0.001), VIOLET, "-", "A₀ = 0.50, damage on"),
+             ((0.50, 0.0), GREY, "--", "A₀ = 0.50, D fixed at 0")]
+    ax = axs[3]
+    for (a0, de), col, ls, lab in cases:
+        g = TRJ[(TRJ.A0 == a0) & (TRJ.delta == de)]
+        ax.plot(g.recall, g.H_max, ls, color=col, lw=1.1, label=lab)
+    ax.axhline(HD, color=RED, lw=0.6, ls=":"); ax.set_xlim(0, 120); ax.set_ylim(0, 1.05)
+    ax.set_xlabel("recall (reference set, ε = 0.001)"); ax.set_ylabel("highest H in the interval"); ax.legend(loc="center right", fontsize=7)
+    panel(ax, "D", "Same start, damage on or off:\nfeedback decides recovery")
+    ax = axs[4]
+    for (a0, de), col, ls, lab in cases[:2]:
+        g = TRJ[(TRJ.A0 == a0) & (TRJ.delta == de)]
+        ax.semilogy(g.recall, g.D.clip(lower=1e-4), ls, color=col, lw=1.1, label=lab)
+    ax.axhline(0.01, color=MUTED, lw=0.6, ls=":"); ax.set_xlim(0, 120); ax.set_ylim(1e-3, 1.5)
+    ax.set_xlabel("recall (reference set, ε = 0.001)"); ax.set_ylabel("attachment loss D")
+    panel(ax, "E", "Loss then recovery (A₀ = 0.45)\nor tipping (A₀ = 0.50)")
+    # F: how the gradual host reaches its own loss threshold after therapy
+    ax = axs[5]; mb = MB[MB.ok & np.isfinite(MB.thr_100) & MB.months.notna()]
+    for e in (0.003, 0.01, 0.03):
+        g = mb[mb.eps == e].groupby("months").state_100.agg(lambda s_: 100 * (s_ == "recovered").mean())
+        ax.plot(g.index, g.values, "-" + EPS_MK[e], ms=3.5, color=EPS_COL[e], label=f"ε = {e:g}")
+    ax.set_xticks([0, 1, 3, 6, 12]); ax.set_ylim(-3, 103)
+    ax.set_xlabel("months of plaque control after therapy"); ax.set_ylabel("lose, then recover (% of sites)")
+    ax.legend(loc="center right")
+    panel(ax, "F", "At the loss threshold: recovery\nwith loss, or tipping")
+    fig.tight_layout(w_pad=1.2, h_pad=1.6)
+    src_F = mb.groupby(["eps", "months"]).state_100.value_counts().rename("n").reset_index()
+    return fig, "FigS16_averaged_map_details", dict(A=CR, C_full=W, DE=TRJ, F=src_F)
 
 
 def fig_S17():
@@ -1083,7 +1118,7 @@ def fig_S17():
     for c, lab in ((0.02, "2%"), (0.05, "5%")):
         ax.axvline(c, color=INK, lw=0.8, ls="--"); ax.text(c * 1.1, ax.get_ylim()[1] * 0.9, lab, fontsize=7)
     ax.set_xscale("log"); ax.set_xlabel("recurrent window (entrapment / first-inflamed threshold − 1)"); ax.set_ylabel("sets")
-    ax.legend(loc="center left", bbox_to_anchor=(0.12, 0.62)); panel(ax, "A", "Slow host, r = 1, 240 sets")
+    ax.legend(loc="center left", bbox_to_anchor=(0.12, 0.62)); panel(ax, "A", "Recurrent sets have the widest windows")
     rows = []
     for k, (host, col) in enumerate((("eps0.01", BLUE), ("instant", ORANGE))):
         ax = axs[1 + k]
@@ -1094,7 +1129,7 @@ def fig_S17():
                 rows.append(q.rename("pct").reset_index().assign(host=host, analysed=an, cutoff=cut))
         ax.set_xscale("log"); log_ticks(ax, [0.03, 0.1, 0.3, 1]); ax.set_ylim(-3, 135); ax.set_yticks([0, 20, 40, 60, 80, 100])
         ax.set_xlabel("rate of microbial return r"); ax.set_ylabel("recurrent sets (%)")
-        panel(ax, "BC"[k], f"{'Slow (ε = 0.01)' if host != 'instant' else 'Instant'}: both cutoffs")
+        panel(ax, "BC"[k], ('Slow host: analysed sets recur only at fast return' if host != 'instant' else 'Instant host: analysed sets recur most at r = 0.1'))
     axs[1].legend(handles=[Line2D([], [], color=INK2, ls="-", label="window > 5%"), Line2D([], [], color=INK2, ls="--", label="window > 2%"),
                            Line2D([], [], color=INK2, marker="o", ls="", label="u↓/u↑ < 0.43 (240)"),
                            Line2D([], [], color=INK2, marker="s", mfc="white", ls="", label="u↓/u↑ ≥ 0.43 (61)")], loc="upper left", ncol=2, columnspacing=0.8, bbox_to_anchor=(0.0, 1.02))
@@ -1106,7 +1141,7 @@ def fig_S17():
         ax.plot(m.index, m.values, "-" + mk, color=col, ms=3.5, label="slow" if host != "instant" else "instant")
     ax.set_xscale("log"); log_ticks(ax, [0.03, 0.1, 0.3, 1]); ax.axhline(1, color=MUTED, lw=0.6, ls=":")
     ax.set_xlabel("rate of microbial return r"); ax.set_ylabel("entrapment threshold, r / r = 1 (median)"); ax.legend(loc="upper right")
-    panel(ax, "D", "Persistent inflammation at slow return", dx=-0.24)
+    panel(ax, "D", "Return rate shifts entrapment thresholds ≤ 3%", dx=-0.24)
     fig.tight_layout(h_pad=1.5, w_pad=1.5)
     return fig, "FigS17_recurrent_condition", dict(A=g, BC=pd.concat(rows), D=rel.reset_index())
 
@@ -1136,15 +1171,15 @@ def fig_S19():
         g = g.sort_values("mean_peak"); ok = g.converted > 0
         ax.errorbar(g.mean_peak[ok], g.onset_median[ok], yerr=[g.onset_median[ok] - g.onset_q25[ok], g.onset_q75[ok] - g.onset_median[ok]],
                     fmt="-" + HM[h], ms=3.5, lw=1.0, capsize=1.5, color=HC[h], label=HL[h])
-    ax.set_xlabel("mean plaque peak (CV 0.30)"); ax.set_ylabel("intervals to conversion"); ax.legend(loc="upper right"); panel(ax, "A", "Onset without therapy")
+    ax.set_xlabel("mean plaque peak (CV 0.30)"); ax.set_ylabel("intervals to conversion"); ax.legend(loc="upper right"); panel(ax, "A", "Slow memory delays conversion")
     ax = fig.add_subplot(gs[0, 1:])
     for h, col in (("instant host", ORANGE), ("ε = 0.01", BLUE)):
         g = RD[RD.host == h]; ax.vlines(g.interval, g.row - 0.4, g.row + 0.4, color=col, lw=0.9)
     ax.set_yticks([2.5, 9.1]); ax.set_yticklabels(["instant", "ε = 0.01"]); ax.tick_params(axis="y", length=0)
-    ax.set_xlim(0, 150); ax.set_xlabel("recall interval (debridement when found inflamed)"); panel(ax, "B", "Treatment on detection, about 20% of intervals active", dx=-0.07)
-    for j, (col_, ylab, L, ttl) in enumerate([("lag1_autocorr", "lag-1 autocorrelation", "C", "Activity clusters"),
-                                               ("top10_share", "share of loss in top 10%", "D", "Loss concentrates"),
-                                               (None, "quiet run, last / first third", "E", "Quiet periods shorten")]):
+    ax.set_xlim(0, 150); ax.set_xlabel("recall interval (debridement when found inflamed)"); panel(ax, "B", "Treatment on detection: slow host's activity comes in bursts", dx=-0.07)
+    for j, (col_, ylab, L, ttl) in enumerate([("lag1_autocorr", "lag-1 autocorrelation", "C", "Slow activity clusters more"),
+                                               ("top10_share", "share of loss in top 10%", "D", "Loss concentrates in both hosts"),
+                                               (None, "quiet run, last / first third", "E", "Quiet runs shorten in both hosts")]):
         ax = fig.add_subplot(gs[1, j])
         for (h, cv), g in EF[EF.part == "scan"].groupby(["host", "cv"]):
             g = g.sort_values("active_fraction"); y = g[col_] if col_ else g.quiet_run_last_third / g.quiet_run_first_third
@@ -1173,14 +1208,14 @@ def fig_S20():
         ax.plot(g.m, g.margin_median, "-" + lm[law], ms=3, color=lc[law], label=law if law != "square" else "H²")
         ax.fill_between(g.m, g.margin_q25, g.margin_q75, color=lc[law], alpha=0.1, lw=0)
     ax.axhline(1, color=INK2, lw=0.6); ax.set_xticks([0, 1, 3, 6, 12]); ax.set_xlabel("months from therapy to entry")
-    ax.set_ylabel("margin, slow / instant"); ax.legend(loc="lower right"); panel(ax, "A", "History under three damage laws")
+    ax.set_ylabel("margin, slow / instant"); ax.legend(loc="lower right"); panel(ax, "A", "Damage law sets how far the margin recovers")
     ax = axs[1]
     for law in ("threshold", "square", "linear"):
         g = SA[(SA.law == law) & (SA.start != "never")].copy(); g["m"] = g.start.str.split().str[0].astype(float)
         ax.plot(g.m, g.memory_more_loss_4 / g.n_compared, "-" + lm[law], ms=3, color=lc[law], label=f"{law if law != 'square' else 'H²'}, recall 4")
         ax.plot(g.m, g.memory_more_loss_30 / g.n_compared, ":" + lm[law], ms=3, mfc="white", color=lc[law], label=f"{law if law != 'square' else 'H²'}, recall 30")
     ax.set_ylim(-0.02, 1.62); ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0]); ax.set_xticks([0, 1, 3, 6, 12]); ax.set_xlabel("months from therapy to entry")
-    ax.set_ylabel("fraction, slow > instant new loss"); ax.legend(loc="upper right", ncol=3, columnspacing=0.6); panel(ax, "B", "Early and late excess loss")
+    ax.set_ylabel("fraction, slow > instant new loss"); ax.legend(loc="upper right", ncol=3, columnspacing=0.6); panel(ax, "B", "Damage law sets how long excess loss lasts")
     ax = axs[2]; fst = {"21B": "-", "6000 units": "--", "12000 units": ":"}
     for fu, ls in fst.items():
         for h, col, mk in (("eps=0.01", BLUE, "o"), ("instant", ORANGE, "s")):
@@ -1190,7 +1225,7 @@ def fig_S20():
     ax.legend(handles=[Line2D([], [], color=BLUE, label="slow"), Line2D([], [], color=ORANGE, label="instant"),
                        Line2D([], [], color=INK2, ls="-", label="21B follow-up"), Line2D([], [], color=INK2, ls="--", label="6000 units"),
                        Line2D([], [], color=INK2, ls=":", label="12000 units")], loc="upper right")
-    panel(ax, "C", "Interval at fixed elapsed time")
+    panel(ax, "C", "Tolerance unchanged at fixed elapsed time")
     ax = axs[3]; fr = [1.0, 0.8, 0.5]; x = np.arange(len(fr)); w = 0.2
     for k_, (r_, h, col, hatch) in enumerate(((1.0, "eps=0.01", BLUE, ""), (1.0, "instant", ORANGE, ""), (0.03, "eps=0.01", BLUE, "///"), (0.03, "instant", ORANGE, "///"))):
         g = SC[(SC.r == r_) & (SC.host == h)].set_index("frac").reindex(fr)
@@ -1198,7 +1233,7 @@ def fig_S20():
                label=f"{'slow' if h != 'instant' else 'instant'}, r = {r_:g}")
     ax.set_xticks(x); ax.set_xticklabels([f"{f_:g}" for f_ in fr]); ax.set_ylim(0, 1.05)
     ax.set_xlabel("fraction of microbial activity removed"); ax.set_ylabel("median D at recall 100 (35 sets)")
-    ax.legend(loc="upper right", ncol=2, columnspacing=0.6); panel(ax, "D", "Partial debridement")
+    ax.legend(loc="upper right", ncol=2, columnspacing=0.6); panel(ax, "D", "Partial debridement: slow return spares slow host")
     fig.tight_layout(h_pad=1.5, w_pad=1.5)
     return fig, "FigS20_reviewer_checks", dict(A=SA, C=TB, D=SC, D_counts=PV)
 
