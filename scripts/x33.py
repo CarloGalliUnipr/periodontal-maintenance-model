@@ -13,6 +13,8 @@ Parts
   E  instant reference host: recall of first inflamed recall and first persistently inflamed interval at 0.56,
      0.575, 0.62; leading multiplier of its low orbit approaching its threshold.
   F  12-set panel of Experiment 32B: smallest converged and smallest flagged asymptotic margin.
+  G  sensitivity of part B to the plaque peak: 0.1%, 1% and 5% above each site's own threshold.
+  (A also gives the tipping start with damage switched off at the same eps, and samples one start strictly inside each band.)
 Usage: python x33.py DATA_DIR OUT_DIR   (DATA_DIR as for make_figures_theory.py: e18s, e24, e32 unpacked)
 """
 import os, sys, glob, time
@@ -59,18 +61,31 @@ def part_A():
         loss = lambda phi: x32.run(P, Y(phi), pk, ncyc=100, stop_loss=True, stop_conv=False)[:, 4] > 0
         esc = lambda phi: x32.run(P, Y(phi), pk, ncyc=NREC, stop_conv=False)[:, 10] > 0.5
         phi_loss = bisect_phi(loss); phi_esc = bisect_phi(esc)
-        below = np.where(np.isfinite(phi_esc), phi_esc - 1e-4, 1.3)
-        o = x32.run(P, Y(below), pk, ncyc=NREC, stop_conv=False)
+        # feedback isolated: same full ODE and eps, damage switched off (D stays 0)
+        d0_, P0 = x32.build(SETS, [(f'eps{eps}', 0., None, eps)], r=1.0, delta=0.0)
+        esc0 = lambda phi: x32.run(P0, Y(phi), pk, ncyc=NREC, stop_conv=False)[:, 10] > 0.5
+        phi_esc_nofb = bisect_phi(esc0)
+        # one start strictly inside each positive-width band (review of 18 Dec: never below phi_loss)
+        width = phi_esc - phi_loss
+        inside = np.where(np.isfinite(phi_esc) & (width > 0), phi_esc - np.minimum(1e-4, width / 2), np.nan)
+        o = x32.run(P, Y(np.nan_to_num(inside, nan=0.0)), pk, ncyc=NREC, stop_conv=False)
+        o100 = x32.run(P, Y(np.nan_to_num(inside, nan=0.0)), pk, ncyc=100, stop_conv=False)
         for i in range(N):
             rows.append(dict(eps=eps, set_id=SETS.set_id[i], fold_ratio=SETS.fold_ratio[i], p_I=pk[i], A_dis=Adis[i],
                              phi_d=SETS.phi_damage_limit[i], phi_s=SETS.phi_basin[i], phi_loss=phi_loss[i], phi_esc=phi_esc[i],
-                             D_max_recovering=o[i, 3], maxH_last_recovering=o[i, 9],
+                             phi_esc_no_feedback=phi_esc_nofb[i], phi_sampled=inside[i],
+                             D_sampled_100=o100[i, 3] if np.isfinite(inside[i]) else np.nan,
+                             D_sampled_350=o[i, 3] if np.isfinite(inside[i]) else np.nan,
+                             maxH_last_sampled=o[i, 9] if np.isfinite(inside[i]) else np.nan,
+                             persistent_sampled=bool(o[i, 10] > 0.5) if np.isfinite(inside[i]) else np.nan,
                              phi_sim_32D=SETS[f'phi_sim_eps{eps:g}'][i]))
         g = pd.DataFrame(rows); g = g[g.eps == eps]
         win = g.phi_esc > g.phi_loss
-        print(f"  eps {eps}: phi_loss median {g.phi_loss.median():.3f}; phi_esc median {g.phi_esc.median():.3f} "
-              f"(map phi_s {g.phi_s.median():.3f}, phi_d {g.phi_d.median():.3f}); loss-then-recovery window in {win.sum()}/{len(g)} sets; "
-              f"largest recovered loss median {g.D_max_recovering.median():.4f}, max {g.D_max_recovering.max():.4f}")
+        ok = win & (g.D_sampled_100 > 0.01) & (g.persistent_sampled == False) & (g.maxH_last_sampled < x32.HD)
+        print(f"  eps {eps}: phi_loss median {g.phi_loss.median():.3f}; phi_esc median {g.phi_esc.median():.3f}, without feedback "
+              f"{g.phi_esc_no_feedback.median():.3f}; band in {win.sum()}/{len(g)} sets; sampled start crossed 0.01 and recovered in "
+              f"{ok.sum()}; loss at sampled start {g.D_sampled_350[win].min():.5f}-{g.D_sampled_350[win].max():.5f} "
+              f"(median {g.D_sampled_350[win].median():.5f})")
     df = pd.DataFrame(rows); save(df, "A_full_model_windows.csv"); return df
 
 def classify(o):
@@ -191,6 +206,28 @@ def part_E():
     rows.append(dict(kind='bistability', p=0.4953, minH_naive=lo_start[10], minH_inflamed=hi_start[10], threshold=hi))
     df = pd.DataFrame(rows); save(df, "E_instant_host.csv"); return df
 
+def part_G():
+    print("\n=== 33G sensitivity of 33B to the plaque peak (offset above each site's own threshold) ===")
+    MB = pd.read_csv(os.path.join(OUT, "B_post_treatment_mechanism.csv"))
+    rows = []
+    for eps in (0.003, 0.01, 0.03):
+        for m in (0, 1, 3, 6, 12):
+            d, P = x32.build(SETS, [(f'eps{eps}', 0., None, eps)], r=1.0, delta=0.001)
+            uu = d.u_up.values
+            Y, ok, Adis, phi = x32.history_entry(P, uu, m)
+            b = MB[(MB.eps == eps) & (MB.months == m)].set_index('set_id').reindex(d.set_id)
+            tf = b.thr_100.values * uu; use = ok & np.isfinite(tf)
+            for off in (1.001, 1.01, 1.05):
+                pk = np.where(use, off * tf, uu)
+                o100 = x32.run(P, Y, pk, ncyc=100, stop_conv=False, D0=Y[:, 3])
+                st = classify(o100)
+                for i in np.where(use)[0]:
+                    rows.append(dict(eps=eps, months=m, offset=off, set_id=d.set_id[i], state_100=st[i], D_100=o100[i, 3]))
+            g = pd.DataFrame(rows); g = g[(g.eps == eps) & (g.months == m)]
+            print(f"  eps {eps} m {m}: recovered after loss " + ", ".join(
+                f"{(o - 1) * 100:g}%: {int((g[g.offset == o].state_100 == 'recovered').sum())}/{int((g.offset == o).sum())}" for o in (1.001, 1.01, 1.05)))
+    df = pd.DataFrame(rows); save(df, "G_peak_offset_sensitivity.csv"); return df
+
 def part_F():
     print("\n=== 33F panel margins: converged vs flagged ===")
     B = rd("e32", "B_panel_memory_interval.csv")
@@ -198,7 +235,7 @@ def part_F():
     return B
 
 if __name__ == "__main__":
-    parts = os.environ.get("X33_PARTS", "EDCABF")
+    parts = os.environ.get("X33_PARTS", "EDCABGF")
     t0 = time.time()
     for p in parts:
         t1 = time.time(); globals()[f"part_{p}"](); print(f"  part {p}: {time.time() - t1:.0f} s")

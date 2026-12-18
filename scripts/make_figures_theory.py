@@ -1072,9 +1072,10 @@ def fig_S16():
     ax = axs[2]; w1 = W[W.eps == 0.001].set_index("set_id").reindex(CR.set_id)
     ax.plot(CR.fold_ratio, CR.A_d / CR.A_dis, "o", ms=3, color=RED, mfc="none", mew=0.8, label="A_d (D fixed)")
     ax.plot(CR.fold_ratio, CR.A_s / CR.A_dis, "s", ms=3, color=INK2, mfc="none", mew=0.8, label="A_s (D fixed)")
-    ax.plot(CR.fold_ratio, w1.phi_esc.values, "^", ms=3, color=VIOLET, mfc="none", mew=0.8, label="full model tips (ε = 0.001)")
-    ax.set_xlabel("u↓ / u↑"); ax.set_ylabel("boundary / A in disease"); ax.set_ylim(0, 1.05); ax.legend(loc="lower left")
-    panel(ax, "C", "With damage feedback most sites tip\nbelow the fixed-D basin boundary")
+    ax.plot(CR.fold_ratio, w1.phi_esc_no_feedback.values, "v", ms=3, color=GREY, mfc="none", mew=0.8, label="tips, full model, D fixed")
+    ax.plot(CR.fold_ratio, w1.phi_esc.values, "^", ms=3, color=VIOLET, mfc="none", mew=0.8, label="tips, full model, damage on")
+    ax.set_xlabel("u↓ / u↑"); ax.set_ylabel("boundary / A in disease"); ax.set_ylim(0, 1.55); ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0]); ax.legend(loc="upper left", fontsize=7)
+    panel(ax, "C", "Damage feedback lowers the\ntipping start in every set")
     # D, E: reference set at the instant host's comparison peak, eps = 0.001
     cases = [((0.45, 0.001), BLUE, "-", "A₀ = 0.45, damage on"), ((0.50, 0.001), VIOLET, "-", "A₀ = 0.50, damage on"),
              ((0.50, 0.0), GREY, "--", "A₀ = 0.50, D fixed at 0")]
@@ -1082,27 +1083,30 @@ def fig_S16():
     for (a0, de), col, ls, lab in cases:
         g = TRJ[(TRJ.A0 == a0) & (TRJ.delta == de)]
         ax.plot(g.recall, g.H_max, ls, color=col, lw=1.1, label=lab)
-    ax.axhline(HD, color=RED, lw=0.6, ls=":"); ax.set_xlim(0, 120); ax.set_ylim(0, 1.05)
-    ax.set_xlabel("recall (reference set, ε = 0.001)"); ax.set_ylabel("highest H in the interval"); ax.legend(loc="center right", fontsize=7)
+    ax.axhline(HD, color=RED, lw=0.6, ls=":"); ax.set_xlim(0, 160); ax.set_ylim(0, 1.05)
+    ax.set_xlabel("recall (reference set, ε = 0.001)"); ax.set_ylabel("highest H in the interval"); ax.legend(loc="center right", bbox_to_anchor=(1.0, 0.63), fontsize=7)
     panel(ax, "D", "Same start, damage on or off:\nfeedback decides recovery")
     ax = axs[4]
     for (a0, de), col, ls, lab in cases[:2]:
         g = TRJ[(TRJ.A0 == a0) & (TRJ.delta == de)]
         ax.semilogy(g.recall, g.D.clip(lower=1e-4), ls, color=col, lw=1.1, label=lab)
-    ax.axhline(0.01, color=MUTED, lw=0.6, ls=":"); ax.set_xlim(0, 120); ax.set_ylim(1e-3, 1.5)
+    ax.axhline(0.01, color=MUTED, lw=0.6, ls=":"); ax.set_xlim(0, 160); ax.set_ylim(1e-3, 1.5)
     ax.set_xlabel("recall (reference set, ε = 0.001)"); ax.set_ylabel("attachment loss D")
     panel(ax, "E", "Loss then recovery (A₀ = 0.45)\nor tipping (A₀ = 0.50)")
     # F: how the gradual host reaches its own loss threshold after therapy
-    ax = axs[5]; mb = MB[MB.ok & np.isfinite(MB.thr_100) & MB.months.notna()]
+    ax = axs[5]; GS = rd("e33", "G_peak_offset_sensitivity.csv")
     for e in (0.003, 0.01, 0.03):
-        g = mb[mb.eps == e].groupby("months").state_100.agg(lambda s_: 100 * (s_ == "recovered").mean())
-        ax.plot(g.index, g.values, "-" + EPS_MK[e], ms=3.5, color=EPS_COL[e], label=f"ε = {e:g}")
-    ax.set_xticks([0, 1, 3, 6, 12]); ax.set_ylim(-3, 103)
+        g = GS[(GS.eps == e) & (GS.offset == 1.001)].groupby("months").state_100.agg(lambda s_: 100 * (s_ == "recovered").mean())
+        ax.plot(g.index, g.values, "-" + EPS_MK[e], ms=3.5, color=EPS_COL[e], label=f"{e:g}, 0.1%")
+    for off, ls in ((1.01, "--"), (1.05, ":")):
+        g = GS[(GS.eps == 0.01) & (GS.offset == off)].groupby("months").state_100.agg(lambda s_: 100 * (s_ == "recovered").mean())
+        ax.plot(g.index, g.values, ls, color=EPS_COL[0.01], lw=1.1, label=f"0.01, {(off - 1) * 100:g}%")
+    ax.set_xticks([0, 1, 3, 6, 12]); ax.set_ylim(-3, 150); ax.set_yticks([0, 20, 40, 60, 80, 100])
     ax.set_xlabel("months of plaque control after therapy"); ax.set_ylabel("lose, then recover (% of sites)")
-    ax.legend(loc="center right")
-    panel(ax, "F", "At the loss threshold: recovery\nwith loss, or tipping")
+    ax.legend(loc="upper left", fontsize=7, ncol=2, columnspacing=0.8, handlelength=1.6, title="ε, peak above threshold", title_fontsize=7)
+    panel(ax, "F", "Recovery with loss at the threshold,\nrarer 1–5% above it")
     fig.tight_layout(w_pad=1.2, h_pad=1.6)
-    src_F = mb.groupby(["eps", "months"]).state_100.value_counts().rename("n").reset_index()
+    src_F = GS.groupby(["eps", "months", "offset"]).state_100.value_counts().rename("n").reset_index()
     return fig, "FigS16_averaged_map_details", dict(A=CR, C_full=W, DE=TRJ, F=src_F)
 
 
